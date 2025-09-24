@@ -1,6 +1,5 @@
 # My Personal Project
 
-## Project Name
 For my personal project I am going to create an **Inventory Tracker**
 
 ## What Will It Do?
