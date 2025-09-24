@@ -26,7 +26,8 @@ At UBC I am pursing a double major in CS and Business *BUCS*. So, I am eager to 
 - As a user, I want to be able to add an arbitrary amount of items into a catelog.
 - As a user, I want to be able to view the list of all items in my catelog.
 - As a user, I want to be able to edit the amount left in stock of each item and delete the whole item if necessary.
-- As a user, I want to be able to updated each item in the catelog. 
 - As a sure, I want to be able to select a spicific item and the the amount left in stock, how much it costs, sales last quarter, projected sales this quarter, and if I should order more. 
+- As a user, I want to be able to filter the catelogy by specific category.
+- As a user, I want to be able to order the list from items least in stock to most in stock
 
 
