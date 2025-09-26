@@ -30,6 +30,5 @@ At UBC I am pursuing a double major is CS and Business *BUCS*. So, I am eager to
 - As a user, I want to be able to edit the amount left in stock of each item and delete the whole item if necessary.
 - As a user, I want to be able to select a specific item and the amount left in stock, how much it cost, sales last quarter, projected sales this quarter, and if I should order more.
 - As a user, I want to be able to filter the catalog by specific category.
-- As a user, I want to be able to order the list from items least in stock to most in stock
-
+- As a user, I want to be able to order the list from items least in stock to most in stock.
 
