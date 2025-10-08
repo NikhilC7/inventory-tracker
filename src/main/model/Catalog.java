@@ -31,27 +31,56 @@ public class Catalog {
     // REQUIRES: given category 
     // MODIFIES: 
     // EFFECTS: filters the list and only shows items in that category
-    public void filterCatalog(String category) {
-        itemCatalog.remove(itemCatalog);
+    public ArrayList<Item> filterCatalog(String category) {
+
+        ArrayList<Item> filterList = new ArrayList<>();
+
+        for (Item i : itemCatalog) {
+            if (category.equals(i.getCateogry())) {
+                filterList.add(i);
+            }
+        }
+
+        return filterList;
+        
     }
 
     // REQUIRES: given item name to find 
     // MODIFIES: 
     // EFFECTS: returns the given item
     public Item getItem(String itemName) {
+        for (Item i : itemCatalog) {
+            if (itemName.equals(i.getName())) {
+                return i;
+
+            }
+        }
         return null;
     }
  
     // EFFECTS: returns the catalog size 
     public int getSize() {
-        return 0;
+        return itemCatalog.size();
     }
 
     // EFFECTS: returns the list of all the items ordered by how much stock they have. Lowest -> Highest
     public ArrayList<Item> orderByStock() {
-        return null;
+
+        ArrayList<Item> orderedList = new ArrayList<>();
+        orderedList.add(itemCatalog.get(0));
+
+        for (int i = 1; i < itemCatalog.size(); i++) {
+            if (itemCatalog.get(i).getInStock() <= itemCatalog.get(i - 1).getInStock()) {
+                orderedList.add(0, itemCatalog.get(i));
+            } else {
+                orderedList.add(itemCatalog.get(i));
+            }
+        }
+
+        return orderedList;
     }
 
+      
 
 
 

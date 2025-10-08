@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 
 public class CatalogTest {
     // two different Catalogs
-    private Catalog tesCatalog; 
+    private Catalog testCatalog; 
     private Catalog testCatalog2;
 
     // Items to add to the Catalogs
@@ -21,7 +21,7 @@ public class CatalogTest {
     @BeforeEach
     void runBefore() {
 
-        tesCatalog = new Catalog();
+        testCatalog = new Catalog();
         testCatalog2 = new Catalog();
         
         testItem = new Item("Laptop", "Electronic", 100, 500);
@@ -33,78 +33,85 @@ public class CatalogTest {
 
     @Test
     void testContructor() {
-        assertEquals(0, tesCatalog.getSize());
+        assertEquals(0, testCatalog.getSize());
         assertEquals(0, testCatalog2.getSize());
     }
 
     @Test
     void testAddItem() {
-        tesCatalog.addItem(testItem);
-        assertEquals(1, tesCatalog.getSize());
-        tesCatalog.addItem(testItem2);
-        tesCatalog.addItem(testItem3);
-        assertEquals(3, tesCatalog.getSize());
+        testCatalog.addItem(testItem);
+        assertEquals(1, testCatalog.getSize());
+        testCatalog.addItem(testItem2);
+        testCatalog.addItem(testItem3);
+        assertEquals(3, testCatalog.getSize());
     }
 
     @Test
     void testRemoveItem() {
-        tesCatalog.addItem(testItem);
-        tesCatalog.addItem(testItem2);
-        tesCatalog.addItem(testItem3);
-        tesCatalog.addItem(testItem4);
-        assertEquals(4, tesCatalog.getSize());
-        tesCatalog.removeItem(testItem4);
-        assertEquals(3, tesCatalog.getSize());
-        tesCatalog.removeItem(testItem3);
-        tesCatalog.removeItem(testItem2);
-        tesCatalog.removeItem(testItem);
-        assertEquals(0, tesCatalog.getSize());
+        testCatalog.addItem(testItem);
+        testCatalog.addItem(testItem2);
+        testCatalog.addItem(testItem3);
+        testCatalog.addItem(testItem4);
+        assertEquals(4, testCatalog.getSize());
+        testCatalog.removeItem(testItem4);
+        assertEquals(3, testCatalog.getSize());
+        testCatalog.removeItem(testItem3);
+        testCatalog.removeItem(testItem2);
+        testCatalog.removeItem(testItem);
+        assertEquals(0, testCatalog.getSize());
     }
 
     @Test
     void testFilterCatalog() {
-        tesCatalog.addItem(testItem);
-        tesCatalog.addItem(testItem2);
-        tesCatalog.addItem(testItem3);
-        tesCatalog.addItem(testItem4);
-
+        testCatalog.addItem(testItem);
+        testCatalog.addItem(testItem2);
+        testCatalog.addItem(testItem3);
+        testCatalog.addItem(testItem4);
+    
         ArrayList<Item> filterTest = new ArrayList<Item>();
-        tesCatalog.filterCatalog("Electronic");
-        assertEquals(3, filterTest.size());
+        filterTest.add(testItem);
+        filterTest.add(testItem2);
+        filterTest.add(testItem3);
+
+        assertEquals(filterTest, testCatalog.filterCatalog("Electronic"));
+    
     }
 
     @Test
     void testGetItem() {
-        tesCatalog.addItem(testItem);
-        assertEquals(testItem, tesCatalog.getItem("Laptop"));
-        tesCatalog.addItem(testItem2);
-        tesCatalog.addItem(testItem3);
-        tesCatalog.addItem(testItem4);
-        assertEquals(testItem4, tesCatalog.getItem("Jeans"));
+        testCatalog.addItem(testItem);
+        assertEquals(testItem, testCatalog.getItem("Laptop"));
+        testCatalog.addItem(testItem2);
+        testCatalog.addItem(testItem3);
+        testCatalog.addItem(testItem4);
+        assertEquals(testItem4, testCatalog.getItem("Jeans"));
+        assertEquals(null, testCatalog.getItem("failing"));
     }
 
     @Test
     void testGetSize() {
-        tesCatalog.addItem(testItem);
-        tesCatalog.addItem(testItem2);
-        tesCatalog.addItem(testItem3);
-        tesCatalog.addItem(testItem4);
-        assertEquals(4, tesCatalog.getSize());
-        tesCatalog.removeItem(testItem4);
-        assertEquals(3, tesCatalog.getSize());
+        testCatalog.addItem(testItem);
+        testCatalog.addItem(testItem2);
+        testCatalog.addItem(testItem3);
+        testCatalog.addItem(testItem4);
+        assertEquals(4, testCatalog.getSize());
+        testCatalog.removeItem(testItem4);
+        assertEquals(3, testCatalog.getSize());
     }
 
     @Test
     void testOrderByStock() {
-        tesCatalog.addItem(testItem);
-        tesCatalog.addItem(testItem2);
-        tesCatalog.addItem(testItem3);
-        tesCatalog.addItem(testItem4);
+        testCatalog.addItem(testItem);
+        testCatalog.addItem(testItem2);
+        testCatalog.addItem(testItem3);
+        testCatalog.addItem(testItem4);
 
         ArrayList<Item> orderStockTest = new ArrayList<Item>();
-        assertEquals(orderStockTest.get(0), testItem4);
-        assertEquals(orderStockTest.get(1), testItem3);
-        assertEquals(orderStockTest.get(2), testItem2);
-        assertEquals(orderStockTest.get(3), testItem);
+        orderStockTest.add(testItem3);
+        orderStockTest.add(testItem);
+        orderStockTest.add(testItem2);
+        orderStockTest.add(testItem4);
+
+        assertEquals(orderStockTest, testCatalog.orderByStock());
     }
 } 
