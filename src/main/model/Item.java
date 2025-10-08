@@ -1,5 +1,6 @@
 package model;
 
+// Represents an item within the catalog holding all neccessary info abt it
 public class Item {
 
     private final int LOW_STOCK_AMOUNT = 25;
@@ -9,7 +10,6 @@ public class Item {
     private int inStock;
     private double sellingPrice;
 
-    // Represents an intem of inventory  having an item name, category, units in stock, selling price
     public Item(String name, String category, int inStock, double sellingPrice) {
         this.name = name;
         this.category = category;
