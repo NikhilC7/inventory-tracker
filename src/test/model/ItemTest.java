@@ -29,6 +29,9 @@ public class ItemTest {
         assertEquals(0, problemItem.getInStock());
 
         // ASK TA
+        // assertEquals(59.99, testItem2.getsellingPrice());
+
+        // ASK TA
         //assertEquals(0, problemItem.getsellingPrice());
 
         assertFalse(testItem.isLowStock());
@@ -77,3 +80,5 @@ public class ItemTest {
         assertFalse(testItem2.isLowStock());
     }
 }
+
+

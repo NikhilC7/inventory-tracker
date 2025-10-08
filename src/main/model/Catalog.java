@@ -47,8 +47,8 @@ public class Catalog {
         return 0;
     }
 
-    // EFFECTS: returns the list of all the items ordered by how much stock they have 
-    public ArrayList<Item> orderByStock() {|
+    // EFFECTS: returns the list of all the items ordered by how much stock they have. Lowest -> Highest
+    public ArrayList<Item> orderByStock() {
         return null;
     }
 
