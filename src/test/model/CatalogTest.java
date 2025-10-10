@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+// Tests for the Catalog class
 public class CatalogTest {
     // two different Catalogs
     private Catalog testCatalog; 

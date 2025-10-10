@@ -178,7 +178,6 @@ public class Inventory {
 
     }
 
-
     // EFFECTS: updates amount in stock of an item
     private void updateStock() {
         System.out.println("For what Item do you want to update the stock of?");
@@ -188,8 +187,8 @@ public class Inventory {
 
         if (catalog.getSize() <= 0) {
             System.out.println("There are no items in the list!\nAdd an item before editing stock!");
-        } else {
-            if (i.getName().equals(name)) {
+        } else { 
+            if (name.equals(i.getName())) {
                 System.out.println("Would you like to increase or decrease the amount in Stock?");
                 System.out.println("To increase press 'i' to decrease press 'd'");
                 String incDec = input.next();
@@ -201,9 +200,10 @@ public class Inventory {
                     i.updateSold(amountDec);
                 } 
             } else {
-                System.out.println("You have entered something incorrectly!\n");
+                System.out.println("You have entered something incorrectly!");
             }
-        } 
+            
+        }
     } 
 
     // REQUIRES: String i or d
