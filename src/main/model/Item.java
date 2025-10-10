@@ -3,7 +3,7 @@ package model;
 // Represents an item holding all the neccessary information abt it
 public class Item {
 
-    private final int LOW_STOCK_AMOUNT = 25;
+    private final int LOW_STOCK = 25;
 
     private String name;
     private String category;
@@ -70,7 +70,7 @@ public class Item {
 
     // EFFECTS: checks to see if an item is low in stock
     public boolean isLowStock() {
-        if (LOW_STOCK_AMOUNT >= inStock) {
+        if (LOW_STOCK >= inStock) {
             return true;
         }
         return false;

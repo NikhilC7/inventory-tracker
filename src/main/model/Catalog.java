@@ -85,14 +85,4 @@ public class Catalog {
         return itemCatalog;
     }
 
-      
-
-
-
-
-
-
-
-
-
 }
