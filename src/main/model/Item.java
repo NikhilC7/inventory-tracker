@@ -1,6 +1,6 @@
 package model;
 
-// Represents an item within the catalog holding all neccessary info abt it
+// Represents an item holding all the neccessary information abt it
 public class Item {
 
     private final int LOW_STOCK_AMOUNT = 25;
@@ -16,6 +16,8 @@ public class Item {
         this.inStock = inStock;
         this.sellingPrice = sellingPrice;
 
+        // Idea for these two if statments comes from the Teller example
+        // that was provided as a lecture starter
         if (inStock <= 0) {
             this.inStock = 0;
         }

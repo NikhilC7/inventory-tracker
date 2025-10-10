@@ -7,7 +7,7 @@ public class Catalog {
 
     private ArrayList<Item> itemCatalog;
 
-    // REQUIRES: nothing
+    // Requires: Nothing
     // MODIFIES: this
     // EFFECTS: creats a catalog holding no items at first 
     public Catalog() {
@@ -16,7 +16,7 @@ public class Catalog {
 
     // REQUIRES: Item object
     // MODIFIES: this
-    // EFFECTS: adds an item to the Catalog
+    // EFFECTS: adds the given item to the Catalog
     public void addItem(Item item) {
         itemCatalog.add(item);
     }
@@ -28,8 +28,8 @@ public class Catalog {
         itemCatalog.remove(item);
     }
 
-    // REQUIRES: given category 
-    // MODIFIES: 
+    // REQUIRES: given String category 
+    // MODIFIES: nothing
     // EFFECTS: filters the list and only shows items in that category
     public ArrayList<Item> filterCatalog(String category) {
 
@@ -46,7 +46,7 @@ public class Catalog {
     }
 
     // REQUIRES: given item name to find 
-    // MODIFIES: 
+    // MODIFIES: nothing
     // EFFECTS: returns the given item
     public Item getItem(String itemName) {
         for (Item i : itemCatalog) {
@@ -63,7 +63,7 @@ public class Catalog {
         return itemCatalog.size();
     }
 
-    // EFFECTS: returns the list of all the items ordered by how much stock they have. Lowest -> Highest
+    // EFFECTS: returns list of items ordered by lowest to highest stock
     public ArrayList<Item> orderByStock() {
 
         ArrayList<Item> orderedList = new ArrayList<>();
@@ -83,9 +83,6 @@ public class Catalog {
     // EFFECTS: returns al of the items in the Catalog
     public ArrayList<Item> viewALl() {
         return itemCatalog;
-
-
-
     }
 
       
