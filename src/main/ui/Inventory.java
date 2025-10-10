@@ -12,7 +12,7 @@ import java.util.ArrayList;
 // Represents the interactive UI the user has with the inventory application
 public class Inventory {
     
-    private Catalog catalog;
+    private Catalog catalog = new Catalog();
     private Scanner input;
     
     // EFFECTS: runs the Inventory application
@@ -23,7 +23,7 @@ public class Inventory {
 
     // MODIFIES: this
     // EFFECTS: keeps the application running
-    // Credits - This code is modified from the teller exmaple
+    // Credits - This code is modified from the Teller exmaple
     private void runInventory() {
         System.out.println("Welcome to the Inventory Tracker!");
 
@@ -36,7 +36,7 @@ public class Inventory {
             displayMenu();
             command = input.next();
             
-            if (command.equals("6")) {
+            if (command.equals("7")) {
                 keepGoing = false;
             } else {
                 processCommand(command);
@@ -57,10 +57,9 @@ public class Inventory {
         } else if (userInput.equals("4")) {
             displayCatalogStock();
         } else if (userInput.equals("5")) {
-            String inputCategory;
-            System.out.println("Enter the Category you would like to see: ");
-            inputCategory = input.nextLine();
-            displayCatagory(inputCategory);
+            displayCatagory();
+        } else if (userInput.equals("6")) {
+            updateStock();
         } else {
             System.out.println("Thats not a valid command, please try again.");
         }
@@ -74,7 +73,8 @@ public class Inventory {
         System.out.println("3) View the Catalog");
         System.out.println("4) Sort and view the Catalog by stock, lowest to highest");
         System.out.println("5) Display the items within a given category");
-        System.out.println("6) Quit the application");
+        System.out.println("6) Update the amount of stock in an item");
+        System.out.println("7) Quit the application");
     }
 
     // MODIFIES: this
@@ -85,7 +85,9 @@ public class Inventory {
         int inStock;
         double sellingPrice;
 
+        
         System.out.println("What is the name of the item?");
+        name = input.nextLine();
         name = input.nextLine();
         System.out.println("What the the category of the item?");
         category = input.nextLine();
@@ -96,30 +98,37 @@ public class Inventory {
 
         Item userItem = new Item(name, category, inStock, sellingPrice);
         catalog.addItem(userItem);
-        System.out.println("Great! " + name + "has been added!");
+        System.out.println("Great! " + userItem.getName() + " has been added!");
 
     }
 
     // MODIFIES: this
     // EFFECTS: deletes the item from the catalog
     private void deleteItem() {
+        Item itemtoRemove = null;
         String itemRemove;
-        ArrayList<Item> everyItem;
-        everyItem = catalog.viewALl();
+        ArrayList<Item> everyItem = catalog.viewALl();
         boolean removed = false;
 
         System.out.println("What is the name of the item you would like to delete?");
         itemRemove = input.nextLine();
+        itemRemove = input.nextLine();
         while (removed == false) {
             for (Item i : everyItem) {
                 if (i.getName().equals(itemRemove)) {
-                    catalog.removeItem(i);
+                    itemtoRemove = i;
                     removed = true;
                 }
             }
-        }
-
-        System.out.println("The item has been removed!");
+            if (removed == true) {
+                catalog.removeItem(itemtoRemove);
+                System.out.println("The item has been removed!");
+            } else {
+                System.out.println("Nothing was removed!");
+                System.out.println("You may have inputed the wrong name or the catalog is empty!");
+                removed = true;
+            }
+        }  
     }
 
     // EFFECTS: shows all the items in the catalog
@@ -137,18 +146,23 @@ public class Inventory {
     }
 
     // EFFECTS: shows all the items in the catalog under a catagory
-    private void displayCatagory(String catagory) {
-        ArrayList<Item> categoryItem;
-        categoryItem = catalog.filterCatalog(catagory);
-        System.out.println("Here are all of the items in the catalog under this category: " + catagory);
-        for (Item i : categoryItem) {
-            System.out.println("Name: " + i.getName());
-            System.out.println("Amount In Stock: " + i.getInStock());
-            System.out.println("Selling price: " + i.getsellingPrice());
+    private void displayCatagory() {
+        System.out.println("Under what cateogry?");
+        String inputCategory = input.nextLine();
+        inputCategory = input.nextLine();
+        ArrayList<Item> categoryItem = catalog.filterCatalog(inputCategory);
+        if (categoryItem != null && !categoryItem.isEmpty()) {
+            System.out.println("Here are all of the items in the catalog under this category: " + inputCategory);
+            for (Item i : categoryItem) {
+                System.out.println("Name: " + i.getName());
+                System.out.println("Amount In Stock: " + i.getInStock());
+                System.out.println("Selling price: " + i.getsellingPrice());
+                System.out.println();
+            }
+        } else {
+            System.out.println("There is nothing in the catalog, or you misentered the category!");
             System.out.println();
         }
-
-
     }
 
     // EFFECTS: shows items by stock, low -> high
@@ -164,4 +178,41 @@ public class Inventory {
         }
 
     }
+
+    // EFFECTS: updates amount in stock of an item
+    private void updateStock() {
+        System.out.println("For what Item do you want to update the stock of?");
+        String name = input.nextLine();
+        name = input.nextLine();
+        Item i = catalog.getItem(name);
+ 
+        if (catalog.getSize() <= 0 || i.getName() == null) {
+            System.out.println("There are no items in the list or you misentered the name!");
+            System.out.println("Add an item before editing stock!");
+        } else {
+            if (i.getName().equals(name)) {
+                String incDec;
+                System.out.println("Would you like to increase or decrease the amount in Stock?");
+                System.out.println("To increase press 'i' to decrease press 'd'");
+                incDec = input.next();
+                if (incDec.equals("i")) {
+                    int amount;
+                    System.out.println("Increase by how much? Enter a postive integer number.");
+                    amount = input.nextInt();
+                    i.updateAdded(amount);
+                } else if (incDec.equals("d")) {
+                    int amount;
+                    System.out.println("Decrease by how much? Enter a postive integer number.");
+                    amount = input.nextInt();
+                    i.updateSold(amount);
+                } else {
+                    System.out.println("That is not vaild input, please try again.");
+                }
+
+            } else {
+                System.out.println("There are no items in the catalog with that name.");
+                System.out.println("Please try again");
+            }
+        }      
+    } 
 }

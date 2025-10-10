@@ -3,7 +3,7 @@ package model;
 // Represents an item holding all the neccessary information abt it
 public class Item {
 
-    private final int LOW_STOCK = 25;
+    private static final int LOW_STOCK = 25;
 
     private String name;
     private String category;
@@ -60,7 +60,7 @@ public class Item {
     // MODIFIES: this
     // EFFECTS: changes the amount in stock by the units added
     public void updateAdded(int added) {
-        
+
         while (added > 0) {
             inStock++;
             added--;
