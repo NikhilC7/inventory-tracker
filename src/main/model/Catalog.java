@@ -80,6 +80,14 @@ public class Catalog {
         return orderedList;
     }
 
+    // EFFECTS: returns al of the items in the Catalog
+    public ArrayList<Item> viewALl() {
+        return itemCatalog;
+
+
+
+    }
+
       
 
 

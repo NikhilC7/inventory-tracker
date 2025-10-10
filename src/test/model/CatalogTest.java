@@ -114,4 +114,21 @@ public class CatalogTest {
 
         assertEquals(orderStockTest, testCatalog.orderByStock());
     }
+
+    @Test
+    void testViewAll() {
+        testCatalog.addItem(testItem);
+        testCatalog.addItem(testItem2);
+        testCatalog.addItem(testItem3);
+        testCatalog.addItem(testItem4);
+
+        ArrayList<Item> testAll = new ArrayList<Item>();
+        testAll.add(testItem);
+        testAll.add(testItem2);
+        testAll.add(testItem3);
+        testAll.add(testItem4);
+    
+        assertEquals(testAll, testCatalog.viewALl());
+
+    }
 } 
