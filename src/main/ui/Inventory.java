@@ -109,7 +109,6 @@ public class Inventory {
         String itemRemove;
         ArrayList<Item> everyItem = catalog.viewALl();
         boolean removed = false;
-
         System.out.println("What is the name of the item you would like to delete?");
         itemRemove = input.nextLine();
         itemRemove = input.nextLine();
@@ -179,40 +178,46 @@ public class Inventory {
 
     }
 
+
     // EFFECTS: updates amount in stock of an item
     private void updateStock() {
         System.out.println("For what Item do you want to update the stock of?");
         String name = input.nextLine();
         name = input.nextLine();
         Item i = catalog.getItem(name);
- 
-        if (catalog.getSize() <= 0 || i.getName() == null) {
-            System.out.println("There are no items in the list or you misentered the name!");
-            System.out.println("Add an item before editing stock!");
+
+        if (catalog.getSize() <= 0) {
+            System.out.println("There are no items in the list!\nAdd an item before editing stock!");
         } else {
             if (i.getName().equals(name)) {
-                String incDec;
                 System.out.println("Would you like to increase or decrease the amount in Stock?");
                 System.out.println("To increase press 'i' to decrease press 'd'");
-                incDec = input.next();
+                String incDec = input.next();
                 if (incDec.equals("i")) {
-                    int amount;
-                    System.out.println("Increase by how much? Enter a postive integer number.");
-                    amount = input.nextInt();
-                    i.updateAdded(amount);
+                    int amountInc = incDecAmount("i"); 
+                    i.updateAdded(amountInc);
                 } else if (incDec.equals("d")) {
-                    int amount;
-                    System.out.println("Decrease by how much? Enter a postive integer number.");
-                    amount = input.nextInt();
-                    i.updateSold(amount);
-                } else {
-                    System.out.println("That is not vaild input, please try again.");
-                }
-
+                    int amountDec = incDecAmount("d");
+                    i.updateSold(amountDec);
+                } 
             } else {
-                System.out.println("There are no items in the catalog with that name.");
-                System.out.println("Please try again");
+                System.out.println("You have entered something incorrectly!\n");
             }
-        }      
+        } 
     } 
+
+    // REQUIRES: String i or d
+    // EFFECTS: helper method to increase/decrease the stock
+    private int incDecAmount(String s) {
+        if (s.equals("i")) {
+            System.out.println("Increase by how much? Enter a postive integer number.");
+            int amount = input.nextInt();
+            return amount;
+        } else if (s.equals("d")) {
+            System.out.println("Decrease by how much? Enter a postive integer number.");
+            int amount = input.nextInt();
+            return amount;
+        }
+        return 0;
+    }
 }
