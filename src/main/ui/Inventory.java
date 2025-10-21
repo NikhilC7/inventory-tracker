@@ -180,31 +180,39 @@ public class Inventory {
 
     // EFFECTS: updates amount in stock of an item
     private void updateStock() {
+
+        if (catalog.getSize() <= 0) {
+            System.out.println("There are no items in the list!\nAdd an item before editing stock!");
+            return;
+        } 
+
         System.out.println("For what Item do you want to update the stock of?");
         String name = input.nextLine();
         name = input.nextLine();
         Item i = catalog.getItem(name);
-
-        if (catalog.getSize() <= 0) {
-            System.out.println("There are no items in the list!\nAdd an item before editing stock!");
-        } else { 
-            if (name.equals(i.getName())) {
-                System.out.println("Would you like to increase or decrease the amount in Stock?");
-                System.out.println("To increase press 'i' to decrease press 'd'");
-                String incDec = input.next();
-                if (incDec.equals("i")) {
-                    int amountInc = incDecAmount("i"); 
-                    i.updateAdded(amountInc);
-                } else if (incDec.equals("d")) {
-                    int amountDec = incDecAmount("d");
-                    i.updateSold(amountDec);
-                } 
+        if (i == null) {
+            System.out.println("You have entered something incorrectly!");
+        } else if (name.equals(i.getName())) { 
+            interactionHelper();
+            String incDec = input.next();
+            if (incDec.equals("i")) {
+                int amountInc = incDecAmount("i"); 
+                i.updateAdded(amountInc);
+            } else if (incDec.equals("d")) {
+                int amountDec = incDecAmount("d");
+                i.updateSold(amountDec);
             } else {
-                System.out.println("You have entered something incorrectly!");
-            }
-            
+                System.out.println("You have entered something incorrectly! Try again!");
+            } 
         }
     } 
+
+    // REQUIRES: Nothing
+    // EFFECTS: helper method to ask user questions
+    private void interactionHelper() {
+        System.out.println("Would you like to increase or decrease the amount in Stock?");
+        System.out.println("To increase press 'i' to decrease press 'd'");
+    }
 
     // REQUIRES: String i or d
     // EFFECTS: helper method to increase/decrease the stock
