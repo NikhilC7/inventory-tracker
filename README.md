@@ -32,3 +32,8 @@ At UBC I am pursuing a double major is CS and Business *BUCS*. So, I am eager to
 - As a user, I want to be able to filter the catalog by specific category.
 - As a user, I want to be able to order the list from items least in stock to most in stock.
 
+## Additional User Stories
+- As a user, I want to be prompted to load in my past catalog list when opening the application (if I choose so).
+
+- As a user, I want to save the list of my items from lowest in stock to highest in stock (if I choose so).
+
