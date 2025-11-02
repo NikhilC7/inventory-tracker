@@ -7,7 +7,6 @@ public class Catalog {
 
     private ArrayList<Item> itemCatalog;
 
-    // Requires: Nothing
     // MODIFIES: this
     // EFFECTS: creats a catalog holding no items at first 
     public Catalog() {
