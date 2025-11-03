@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents an item holding all the neccessary information abt it
-public class Item {
+public class Item implements Writable {
 
     private static final int LOW_STOCK = 25;
 
@@ -76,4 +80,13 @@ public class Item {
         return false;
     }
 
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("category", category);
+        json.put("inStock", inStock);
+        json.put("sellingPrice", sellingPrice);
+        return json;
+    }
 }
