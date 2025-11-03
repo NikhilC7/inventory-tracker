@@ -12,11 +12,16 @@ import java.util.ArrayList;
 // Represents the interactive UI the user has with the inventory application
 public class Inventory {
     
+    public static final String JSON_STORE = "./data/catalog.json";
     private Catalog catalog = new Catalog();
     private Scanner input;
+    private JsonWriter = jsonWriter;
+    private JsonReader jsonReader;
     
     // EFFECTS: runs the Inventory application
     Inventory() {
+        jsonWriter = new JsonWriter(JSON_Store);
+        jsonReader = new JsonReader(JSON_STORE);
         runInventory();
     }
 
@@ -36,7 +41,7 @@ public class Inventory {
             displayMenu();
             command = input.next();
             
-            if (command.equals("7")) {
+            if (command.equals("9")) {
                 keepGoing = false;
             } else {
                 processCommand(command);
@@ -60,6 +65,10 @@ public class Inventory {
             displayCatagory();
         } else if (userInput.equals("6")) {
             updateStock();
+        } else if (userInput.equals("7")) {
+            saveCatalog();
+        } else if (userInput.equals("8")) {
+            loadCatalog();
         } else {
             System.out.println("Thats not a valid command, please try again.");
         }
@@ -74,7 +83,9 @@ public class Inventory {
         System.out.println("4) Sort and view the Catalog by stock, lowest to highest");
         System.out.println("5) Display the items within a given category");
         System.out.println("6) Update the amount of stock in an item");
-        System.out.println("7) Quit the application");
+        System.out.println("7) Save the current catalog");
+        System.out.println("8) Load the past saved catalog");
+        System.out.println("9) Quit the application");
     }
 
     // MODIFIES: this
@@ -227,5 +238,27 @@ public class Inventory {
             return amount;
         }
         return 0;
+    }
+
+    // EFFECTS: saves the catalog to file
+    private void saveCatalog() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(catalog);
+            jsonWriter.close();
+            System.out.println("Saved the current Catalog to " + JSON_STORE + "!");
+        } catch (IOException e) {
+            System.out.println("UNable to read from file: " + JSON_STORE);
+        }
+    }
+
+    // EFFECTS: loads the saved catalog to the reader
+    private void loadCatalog() {
+        try {
+            catalog = jsonReader.read();
+            System.out.println("Loaded the past Catalog from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
     }
 }

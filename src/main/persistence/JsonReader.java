@@ -51,6 +51,7 @@ public class JsonReader {
 
     // MODIFIES: Catalog
     // EFFECTS: parses Items from JSON object and adds them to Catalog
+    // TODO
     private void addItems(Catalog c, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("items");
         for (Object json : jsonArray) {
@@ -61,6 +62,7 @@ public class JsonReader {
 
     // MODIFIES: Catalog
     // EFFECTS: parses Catalog from JSON object and adds it to Catalog
+    // TODO
     private void addItem(Catalog catalog, JSONObject jsonObject) {
         
     }
