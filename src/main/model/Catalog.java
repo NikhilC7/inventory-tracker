@@ -2,8 +2,13 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents an arbitrary sized list that holds all the Items
-public class Catalog {
+public class Catalog implements Writable {
 
     private ArrayList<Item> itemCatalog;
 
@@ -82,6 +87,25 @@ public class Catalog {
     // EFFECTS: returns al of the items in the Catalog
     public ArrayList<Item> viewALl() {
         return itemCatalog;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("items", itemsToJson());
+        return json;
+    }
+
+    // EFFECTS: returns item in this catalogas a JSON array
+    private JSONArray itemsToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Item i : itemCatalog) {
+            jsonArray.put(i.toJson());
+        }
+
+        return jsonArray;
+
     }
 
 }

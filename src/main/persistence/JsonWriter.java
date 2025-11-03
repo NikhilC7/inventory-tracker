@@ -1,8 +1,15 @@
 package persistence;
 
-import java.io.FileNotFoundException;
-
 import model.Catalog;
+import org.json.JSONObject;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+
+import java.io.*;
+
+
+
 
 // Represents a writer that write JSON representation of Catelog to file
 public class JsonWriter {
@@ -34,7 +41,7 @@ public class JsonWriter {
     // MODIFIES: this 
     // EFFECTS: closes writer
     public void close() {
-        write.close();
+        writer.close();
     }
 
     // MODIFIES: this

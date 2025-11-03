@@ -4,7 +4,10 @@ import java.util.Scanner;
 
 import model.Catalog;
 import model.Item;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 // Credits - Teller application for scanner and method setup
@@ -15,12 +18,12 @@ public class Inventory {
     public static final String JSON_STORE = "./data/catalog.json";
     private Catalog catalog = new Catalog();
     private Scanner input;
-    private JsonWriter = jsonWriter;
+    private JsonWriter jsonWriter;
     private JsonReader jsonReader;
     
     // EFFECTS: runs the Inventory application
     Inventory() {
-        jsonWriter = new JsonWriter(JSON_Store);
+        jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
         runInventory();
     }
@@ -251,7 +254,7 @@ public class Inventory {
             System.out.println("UNable to read from file: " + JSON_STORE);
         }
     }
-
+    
     // EFFECTS: loads the saved catalog to the reader
     private void loadCatalog() {
         try {
