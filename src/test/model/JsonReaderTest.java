@@ -11,7 +11,7 @@ import org.junit.Test;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
-public class JsonReaderTest extends JsonTest {
+class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderNonExistentFile() {
@@ -46,7 +46,7 @@ public class JsonReaderTest extends JsonTest {
             checkItem("Laptop", "Electronic", 100, 1500.00, items.get(0));
             checkItem("Iphone", "Electronic", 310, 850.99, items.get(1));
             checkItem("Pencil", "Writing", 100000, 2.99, items.get(2));
-            
+
         } catch (IOException e) {
             fail("Couldn't read from file");
         }
