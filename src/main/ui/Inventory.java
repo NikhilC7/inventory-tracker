@@ -34,6 +34,7 @@ public class Inventory {
     // Credits - This code is modified from the Teller exmaple
     private void runInventory() {
         System.out.println("Welcome to the Inventory Tracker!");
+        System.out.println("If you had a previous Catalog saved feel free to re-launch it!");
 
         boolean keepGoing = true;
         String command = null;
