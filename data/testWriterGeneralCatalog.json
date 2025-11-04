@@ -1,0 +1,20 @@
+{"items": [
+    {
+        "sellingPrice": 1500,
+        "name": "Laptop",
+        "inStock": 100,
+        "category": "Electronic"
+    },
+    {
+        "sellingPrice": 850.99,
+        "name": "Iphone",
+        "inStock": 310,
+        "category": "Electronic"
+    },
+    {
+        "sellingPrice": 2.99,
+        "name": "Pencil",
+        "inStock": 100000,
+        "category": "Writing"
+    }
+]}

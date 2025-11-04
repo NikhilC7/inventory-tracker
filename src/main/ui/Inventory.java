@@ -260,6 +260,8 @@ public class Inventory {
         try {
             catalog = jsonReader.read();
             System.out.println("Loaded the past Catalog from " + JSON_STORE);
+            System.out.println("Press 3 to view the saved Catalog!");
+            System.out.println("Feel free to change anything about it and save it again!");
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }

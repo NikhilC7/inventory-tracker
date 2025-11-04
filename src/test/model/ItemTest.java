@@ -28,13 +28,7 @@ public class ItemTest {
         assertEquals("Electronic", testItem.getCateogry());
 
         assertEquals(0, problemItem.getInStock());
-
-        // ASK TA
-        // assertEquals(59.99, testItem2.getsellingPrice());
-
-        // ASK TA
-        //assertEquals(0, problemItem.getsellingPrice());
-
+        
         assertFalse(testItem.isLowStock());
         assertFalse(testItem2.isLowStock());
     }

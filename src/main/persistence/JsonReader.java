@@ -10,6 +10,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import model.Catalog;
+import model.Item;
 
 // Represents a reader that reads Catelog from JSON data stored in file
 public class JsonReader {
@@ -44,14 +45,13 @@ public class JsonReader {
     // EFFECTS: parses Catalog from JSON object and returns it
     private Catalog parseCatalog(JSONObject jsonObject) {
         Catalog catalog = new Catalog();
-        addItem(catalog, jsonObject);
+        addItems(catalog, jsonObject);
         return catalog;
-
+        
     }
 
     // MODIFIES: Catalog
     // EFFECTS: parses Items from JSON object and adds them to Catalog
-    // TODO
     private void addItems(Catalog c, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("items");
         for (Object json : jsonArray) {
@@ -62,8 +62,13 @@ public class JsonReader {
 
     // MODIFIES: Catalog
     // EFFECTS: parses Catalog from JSON object and adds it to Catalog
-    // TODO
     private void addItem(Catalog catalog, JSONObject jsonObject) {
-        
+        String name = jsonObject.getString("name");
+        String category = jsonObject.getString("category");
+        int inStock = jsonObject.getInt("inStock");
+        double sellingPrice = jsonObject.getInt("sellingPrice");
+        Item item = new Item(name, category, inStock, sellingPrice);
+
+        catalog.addItem(item);
     }
 }

@@ -6,12 +6,11 @@ import static org.junit.Assert.fail;
 import java.io.IOException;
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import persistence.JsonReader;
-import persistence.JsonWriter;
 
-class JsonReaderTest extends JsonTest {
+public class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderNonExistentFile() {
@@ -51,5 +50,5 @@ class JsonReaderTest extends JsonTest {
             fail("Couldn't read from file");
         }
     }
-    
+
 }
