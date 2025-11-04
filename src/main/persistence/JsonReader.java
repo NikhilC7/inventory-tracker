@@ -66,7 +66,7 @@ public class JsonReader {
         String name = jsonObject.getString("name");
         String category = jsonObject.getString("category");
         int inStock = jsonObject.getInt("inStock");
-        double sellingPrice = jsonObject.getInt("sellingPrice");
+        double sellingPrice = jsonObject.getDouble("sellingPrice");
         Item item = new Item(name, category, inStock, sellingPrice);
 
         catalog.addItem(item);

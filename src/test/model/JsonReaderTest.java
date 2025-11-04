@@ -40,7 +40,7 @@ public class JsonReaderTest extends JsonTest {
         JsonReader reader = new JsonReader("./data/testReaderGeneralCatalog.json");
         try {
             Catalog catalog = reader.read();
-            assertEquals(0, catalog.getSize());
+            assertEquals(3, catalog.getSize());
             List<Item> items = catalog.viewALl();
             checkItem("Laptop", "Electronic", 100, 1500.00, items.get(0));
             checkItem("Iphone", "Electronic", 310, 850.99, items.get(1));

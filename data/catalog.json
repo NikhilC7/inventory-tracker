@@ -1,14 +1,6 @@
-{"items": [
-    {
-        "sellingPrice": 10,
-        "name": "Laptop",
-        "inStock": 10,
-        "category": "Electronic"
-    },
-    {
-        "sellingPrice": 1.2121212E7,
-        "name": "Iphpone",
-        "inStock": 1212,
-        "category": "Electronic"
-    }
-]}
+{"items": [{
+    "sellingPrice": 850.99,
+    "name": "Laptop",
+    "inStock": 90,
+    "category": "asd"
+}]}

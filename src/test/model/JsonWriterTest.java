@@ -63,7 +63,7 @@ public class JsonWriterTest extends JsonTest {
             assertEquals(3, catalog.getSize());
             List<Item> items = catalog.viewALl();
             assertEquals(3, items.size());
-            assertEquals(items.get(0), catalog.getItem("Latop"));
+            assertEquals(items.get(0), catalog.getItem("Laptop"));
         } catch (IOException e) {
             fail("Exception should nothave been thrown");
         }
