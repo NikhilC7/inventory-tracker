@@ -5,6 +5,7 @@ import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.event.*;
 
+// Represents the interactive UI display the user interacts with
 public class InventoryScreen extends JFrame {
     private JLabel label;
     private JTextField field;    
