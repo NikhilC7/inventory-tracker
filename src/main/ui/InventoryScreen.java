@@ -17,17 +17,30 @@ public class InventoryScreen extends JFrame {
         super("Testing Title");
         
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setPreferredSize(new Dimension(1920,1080));
+        setPreferredSize(new Dimension(1000,1000));
         ((JPanel) getContentPane()).setBorder(new EmptyBorder(13,13,13,13));
+        setLayout(new FlowLayout());
 
         pack();
         setLocationRelativeTo(null);
         setVisible(true);
         setResizable(false);
+        centerOnScreen();
     }
 
+    // Centres frame on desktop
+	// modifies: this
+	// effects:  location of frame is set so frame is centred on desktop
+    private void centerOnScreen() {
+        Dimension scrn = Toolkit.getDefaultToolkit().getScreenSize();
+        setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
+    }
+
+
+ 
+
     public static void main(String[] args) {
-        new InventoryScreen();
+        SwingUtilities.invokeLater(InventoryScreen::new);
     }
 
 }
