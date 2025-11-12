@@ -9,7 +9,7 @@ import java.awt.event.*;
 // Represents the interactive UI display the user interacts with
 public class InventoryScreen extends JFrame {
     private JLabel titleLabel;
-    private JTextField field;   
+    private InventoryPannel inventoryPannel;  
     
     private static final String HEADER_TEXT = "Inventory Tracker";
 
@@ -22,9 +22,16 @@ public class InventoryScreen extends JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setPreferredSize(new Dimension(1000,750));
         ((JPanel) getContentPane()).setBorder(new EmptyBorder(13,13,13,13));
-        setLayout(new FlowLayout());
+        setLayout(new BorderLayout());
 
+        // Top of Screen
         loadTitle();
+        JPanel top = new JPanel(); 
+        top.setLayout(new BorderLayout());
+        top.add(titleLabel, BorderLayout.NORTH);
+        inventoryPannel = new InventoryPannel();
+        top.add(inventoryPannel, BorderLayout.SOUTH);
+        add(top, BorderLayout.NORTH);
 
         pack();
         setLocationRelativeTo(null);
@@ -45,7 +52,6 @@ public class InventoryScreen extends JFrame {
     private void loadTitle() {
         titleLabel = new JLabel(HEADER_TEXT, SwingConstants.CENTER);
         titleLabel.setFont(new Font("Comics Sans MS", Font.BOLD, 24));
-        add(titleLabel);
     }
 
     public static void main(String[] args) {
