@@ -7,19 +7,26 @@ import java.awt.event.*;
 
 // Represents the interactive UI display the user interacts with
 public class InventoryScreen extends JFrame {
-    private JLabel label;
-    private JTextField field;    
+    private JLabel titleLabel;
+    private JTextField field;   
+    
+    private static final String HEADER_TEXT = "Inventory Tracker";
 
     // Contructs main window
     // effects: sets up window in which the tracking system
     //          will take place
     public InventoryScreen() {
-        super("Testing Title");
+        super("Inventory Tracker");
         
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setPreferredSize(new Dimension(1000,1000));
+        setPreferredSize(new Dimension(1000,750));
         ((JPanel) getContentPane()).setBorder(new EmptyBorder(13,13,13,13));
         setLayout(new FlowLayout());
+
+        // Title 
+        titleLabel = new JLabel(HEADER_TEXT, SwingConstants.CENTER);
+        titleLabel.setFont(new Font("Comics Sans MS", Font.BOLD, 24));
+        add(titleLabel);
 
         pack();
         setLocationRelativeTo(null);
@@ -35,9 +42,6 @@ public class InventoryScreen extends JFrame {
         Dimension scrn = Toolkit.getDefaultToolkit().getScreenSize();
         setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
     }
-
-
- 
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(InventoryScreen::new);
