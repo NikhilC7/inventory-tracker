@@ -1,6 +1,26 @@
-{"items": [{
-    "sellingPrice": 1,
-    "name": "l",
-    "inStock": 1,
-    "category": "l"
-}]}
+{"items": [
+    {
+        "sellingPrice": 100,
+        "name": "Laptop",
+        "inStock": 10,
+        "category": "Electronic"
+    },
+    {
+        "sellingPrice": 10,
+        "name": "Ipone",
+        "inStock": 1000000,
+        "category": "Electronic"
+    },
+    {
+        "sellingPrice": 12.3,
+        "name": "Ipad",
+        "inStock": 123,
+        "category": "Electronic"
+    },
+    {
+        "sellingPrice": 89.99,
+        "name": "Water Bottle",
+        "inStock": 1000000,
+        "category": "School "
+    }
+]}
