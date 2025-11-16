@@ -23,7 +23,7 @@ public class InventoryScreen extends JFrame {
     private static final String HEADER_TEXT = "Inventory Tracker";
 
     // Contructs main window
-    // effects: sets up window in which the tracking system
+    // EFFECTS: sets up window in which the tracking system
     //          will take place
     public InventoryScreen() {
         super("Inventory Tracker");
@@ -33,8 +33,28 @@ public class InventoryScreen extends JFrame {
         ((JPanel) getContentPane()).setBorder(new EmptyBorder(13,13,13,13));
         setLayout(new BorderLayout());
 
-        // Top of Screen
-        loadTitle();
+        loadTopOfScreen();
+        loadTable();
+
+        pack();
+        setLocationRelativeTo(null);
+        setVisible(true);
+        setResizable(false);
+        centerOnScreen();
+    }
+
+    // Centres frame on desktop
+	// modifies: this
+	// EFFECTS:  location of frame is set so frame is centred on desktop
+    private void centerOnScreen() {
+        Dimension scrn = Toolkit.getDefaultToolkit().getScreenSize();
+        setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
+    }
+
+    // EFFECTS: creates a title for the application
+    private void loadTopOfScreen() {
+        titleLabel = new JLabel(HEADER_TEXT, SwingConstants.CENTER);
+        titleLabel.setFont(new Font("Comics Sans MS", Font.BOLD, 24));
 
         JPanel top = new JPanel(); 
         top.setLayout(new BorderLayout());
@@ -42,7 +62,10 @@ public class InventoryScreen extends JFrame {
         inventoryPannel = new InventoryPannel();
         top.add(inventoryPannel, BorderLayout.SOUTH);
         add(top, BorderLayout.NORTH);
+    }
 
+    // EFFECTS: Loads the table for the application with headers/explanations
+    private void loadTable() {
         // TODO: Make the table a specific size and add a scroll bar 
         // dont know how to do that just yet, maybe ask TA
         // Middle of Screen
@@ -78,40 +101,7 @@ public class InventoryScreen extends JFrame {
         scrollPane.setPreferredSize(new Dimension(100,100));
         middle.add(scrollPane);
 
-
-
-
-
-
-
         add(middle, BorderLayout.CENTER);
-
-
-
-
-
-
-
-
-        pack();
-        setLocationRelativeTo(null);
-        setVisible(true);
-        setResizable(false);
-        centerOnScreen();
-    }
-
-    // Centres frame on desktop
-	// modifies: this
-	// EFFECTS:  location of frame is set so frame is centred on desktop
-    private void centerOnScreen() {
-        Dimension scrn = Toolkit.getDefaultToolkit().getScreenSize();
-        setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
-    }
-
-    // EFFECTS: creates a title for the application
-    private void loadTitle() {
-        titleLabel = new JLabel(HEADER_TEXT, SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Comics Sans MS", Font.BOLD, 24));
     }
 
     public static void main(String[] args) {
