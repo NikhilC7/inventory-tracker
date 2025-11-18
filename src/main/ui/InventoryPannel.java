@@ -92,6 +92,8 @@ public class InventoryPannel extends JPanel implements ActionListener {
             String data = (String) dataObject;
             if (data.equals(inputName)) {
                 defaultTableModel.removeRow(i);
+                Item tempItem = catalog.getItem(data);
+                catalog.removeItem(tempItem);
             }
         }
     }
