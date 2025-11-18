@@ -61,7 +61,17 @@ public class InventoryPannel extends JPanel implements ActionListener {
 
 
         } else if (e.getSource() == removeItemButton) {
-            defaultTableModel.removeRow(selectedRow);
+            String inputName = JOptionPane.showInputDialog("What is the name of the Item you would like to remove?");
+            
+            for (int i = 0; defaultTableModel.getRowCount() > i; i++) {
+                Object dataObject = defaultTableModel.getValueAt(i, 0);
+                String data = (String) dataObject;
+                if (data.equals(inputName)) {
+                    defaultTableModel.removeRow(i);
+                }
+            }
+           
+            
         } else {
             throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
         }
