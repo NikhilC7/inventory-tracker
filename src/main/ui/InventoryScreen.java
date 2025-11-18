@@ -9,18 +9,27 @@ import javax.swing.table.TableModel;
 
 import org.junit.Rule;
 
+import model.Catalog;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
 import java.awt.event.*;
+import java.util.Scanner;
 
 // Code taken from SpaceInvaders example project
 // Represents the interactive UI display the user interacts with
 public class InventoryScreen extends JFrame {
 
     private static final String HEADER_TEXT = "Inventory Tracker";
+    private static final String LOADING_TEXT = "Save and Re-Load Here";
 
     private JLabel titleLabel;
+    private JLabel loadingLable;
     private InventoryPannel inventoryPannel;
     private DefaultTableModel defaultTableModel;
     private JTable table;
+
+    private Catalog catalog;
 
     protected String[] columnToolTips = {"The Items Name",
                                          "The Items Catagory",
@@ -32,6 +41,8 @@ public class InventoryScreen extends JFrame {
     //          will take place
     public InventoryScreen() {
         super("Inventory Tracker");
+
+        catalog = new Catalog();
         
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setPreferredSize(new Dimension(1000,750));
@@ -40,7 +51,7 @@ public class InventoryScreen extends JFrame {
 
         loadTable();
         loadTopOfScreen();
-        
+        loadSaveingButtons();
 
         pack();
         setLocationRelativeTo(null);
@@ -65,16 +76,28 @@ public class InventoryScreen extends JFrame {
         JPanel top = new JPanel(); 
         top.setLayout(new BorderLayout());
         top.add(titleLabel, BorderLayout.NORTH);
-        inventoryPannel = new InventoryPannel(inventoryPannel, defaultTableModel, table);
+        inventoryPannel = new InventoryPannel(inventoryPannel, defaultTableModel, table, catalog);
         top.add(inventoryPannel, BorderLayout.SOUTH);
         add(top, BorderLayout.NORTH);
     }
+
+    private void loadSaveingButtons() {
+        loadingLable = new JLabel(LOADING_TEXT, SwingConstants.CENTER);
+        loadingLable.setFont(new Font("Comics Sans MS", Font.BOLD, 24));
+
+        JPanel bottom = new JPanel();
+        bottom.setLayout(new BorderLayout());
+        inventoryPannel = new InventoryPannel(inventoryPannel, defaultTableModel, table, catalog);
+        bottom.add(loadingLable, BorderLayout.NORTH);
+        add(bottom, BorderLayout.SOUTH);
+    }
+
 
     // EFFECTS: Loads the table for the application with headers/explanations
     private void loadTable() {
 
         JPanel middle = new JPanel();
-        middle.setLayout(new BorderLayout());
+
         String[] columNames = {"Name", "Catagory", "Selling Price", "Amount In Stock"};
 
         defaultTableModel = new DefaultTableModel(columNames,0);
@@ -95,10 +118,10 @@ public class InventoryScreen extends JFrame {
         };
   
         JScrollPane scrollPane = new JScrollPane(table);
-        scrollPane.setPreferredSize(new Dimension(100,100));
+        scrollPane.setPreferredSize(new Dimension(900, 300));
         middle.add(scrollPane);
-
         add(middle, BorderLayout.CENTER);
+
     }
 
     public static void main(String[] args) {

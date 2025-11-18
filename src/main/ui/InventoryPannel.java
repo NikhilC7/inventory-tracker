@@ -5,6 +5,9 @@ import javax.swing.*;
 import javax.swing.border.*;
 import javax.swing.table.DefaultTableModel;
 
+import model.Catalog;
+import model.Item;
+
 import java.awt.event.*;
 
 public class InventoryPannel extends JPanel implements ActionListener {
@@ -16,8 +19,10 @@ public class InventoryPannel extends JPanel implements ActionListener {
     private InventoryPannel inventoryPannel;
     private DefaultTableModel defaultTableModel;
     private JTable table;
+    private Catalog catalog;
 
-    public InventoryPannel(InventoryPannel inventoryPannel, DefaultTableModel defaultTableModel, JTable table) {
+    public InventoryPannel(InventoryPannel inventoryPannel, DefaultTableModel defaultTableModel,
+                            JTable table, Catalog catalog) {
 
         setLayout(new FlowLayout(FlowLayout.CENTER));
         showAddItemButton();
@@ -27,7 +32,7 @@ public class InventoryPannel extends JPanel implements ActionListener {
         this.inventoryPannel = inventoryPannel;
         this.defaultTableModel = defaultTableModel;
         this.table = table;
-
+        this.catalog = catalog;
     }
 
     public void showAddItemButton() {
@@ -41,9 +46,20 @@ public class InventoryPannel extends JPanel implements ActionListener {
 
     public void actionPerformed(ActionEvent e) {
         int selectedRow = table.getSelectedRow();
-
         if (e.getSource() == addItemButton) {
-            defaultTableModel.addRow(getComponentListeners());
+            String inputName = JOptionPane.showInputDialog("What is the Name of the Item?");
+            String inputCategory = JOptionPane.showInputDialog("What is the Category of the Item?");
+            String inputInStockString = JOptionPane.showInputDialog("How much of the Item is in stock? (int value)");
+            int inputInStock = Integer.parseInt(inputInStockString);
+            String inputSellingPriceString = JOptionPane.showInputDialog(
+                        "What is the selling price of this Item. (int or double)");
+            double inputSellingPrice = Double.parseDouble(inputSellingPriceString);
+            
+            catalog.addItem(new Item(inputName, inputCategory, inputInStock, inputSellingPrice));
+            String[] displayInput = {inputName, inputCategory, inputInStockString, inputSellingPriceString};
+            defaultTableModel.addRow(displayInput);
+
+
         } else if (e.getSource() == removeItemButton) {
             defaultTableModel.removeRow(selectedRow);
         } else {
