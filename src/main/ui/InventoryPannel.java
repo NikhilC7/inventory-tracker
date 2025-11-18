@@ -50,6 +50,8 @@ public class InventoryPannel extends JPanel implements ActionListener {
             makeItem();
         } else if (e.getSource() == removeItemButton) {
             removeItem();
+        } else if (e.getSource() == updateItemButton) {
+            updateItemStock();
         } else {
             throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
         }
@@ -68,6 +70,8 @@ public class InventoryPannel extends JPanel implements ActionListener {
     public void showUpdateItemButton() {
         updateItemButton = new JButton("Update Amount In Stock");
         addItemButton.setMnemonic(KeyEvent.VK_U);
+
+        updateItemButton.addActionListener(this);
         add(updateItemButton);
     }
     
@@ -97,4 +101,31 @@ public class InventoryPannel extends JPanel implements ActionListener {
             }
         }
     }
+
+    public void updateItemStock() {
+        String inputName = JOptionPane.showInputDialog("For what Item would you like to change the stock of?");
+
+        for (int i = 0; defaultTableModel.getRowCount() > i; i++) {
+            Object dataObject = defaultTableModel.getValueAt(i, 0);
+            String data = (String) dataObject;
+            if (data.equals(inputName)) {
+                Object itemStock = defaultTableModel.getValueAt(i, 3);
+                int itemPriceInt = Integer.parseInt((String) itemStock);
+                String inputIncDec = JOptionPane.showInputDialog(
+                        "Do you want to increase or Decrease the stock? I for increase d for decrease:");
+                if (inputIncDec.equals("i")) {  
+                    String inputInc = JOptionPane.showInputDialog("By how much?");
+                    int inputIncInt = Integer.parseInt(inputInc);
+                    inputIncInt = itemPriceInt + inputIncInt;
+                    String casted = String.valueOf(inputIncInt);
+                    defaultTableModel.setValueAt(casted, i, 3);
+                }
+
+            } else if (data.equals("d")) {
+                // TODO
+            }
+        }
+
+    }
+    
 }
