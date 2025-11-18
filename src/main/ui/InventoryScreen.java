@@ -3,7 +3,9 @@ package ui;
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.*;
+import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
+import javax.swing.table.TableModel;
 
 import org.junit.Rule;
 
@@ -13,15 +15,18 @@ import java.awt.event.*;
 // Represents the interactive UI display the user interacts with
 public class InventoryScreen extends JFrame {
 
+    private static final String HEADER_TEXT = "Inventory Tracker";
+
     private JLabel titleLabel;
-    private InventoryPannel inventoryPannel;  
+    private InventoryPannel inventoryPannel;
+    private DefaultTableModel defaultTableModel;
+    private JTable table;
+
     protected String[] columnToolTips = {"The Items Name",
                                          "The Items Catagory",
                                          "The Items Selling Price ($)",
-                                         "TThe Amount of Items Left in Stock",};
-    
-    private static final String HEADER_TEXT = "Inventory Tracker";
-
+                                         "The Amount of Items Left in Stock",};
+                                         
     // Contructs main window
     // EFFECTS: sets up window in which the tracking system
     //          will take place
@@ -33,8 +38,9 @@ public class InventoryScreen extends JFrame {
         ((JPanel) getContentPane()).setBorder(new EmptyBorder(13,13,13,13));
         setLayout(new BorderLayout());
 
-        loadTopOfScreen();
         loadTable();
+        loadTopOfScreen();
+        
 
         pack();
         setLocationRelativeTo(null);
@@ -59,31 +65,22 @@ public class InventoryScreen extends JFrame {
         JPanel top = new JPanel(); 
         top.setLayout(new BorderLayout());
         top.add(titleLabel, BorderLayout.NORTH);
-        inventoryPannel = new InventoryPannel();
+        inventoryPannel = new InventoryPannel(inventoryPannel, defaultTableModel, table);
         top.add(inventoryPannel, BorderLayout.SOUTH);
         add(top, BorderLayout.NORTH);
     }
 
     // EFFECTS: Loads the table for the application with headers/explanations
     private void loadTable() {
-        // TODO: Make the table a specific size and add a scroll bar 
-        // dont know how to do that just yet, maybe ask TA
-        // Middle of Screen
+
         JPanel middle = new JPanel();
         middle.setLayout(new BorderLayout());
+        String[] columNames = {"Name", "Catagory", "Selling Price", "Amount In Stock"};
 
-        String[] name = {"Name", "Catagory", "Selling Price", "Amount In Stock"};
-        // TEMP DATA
-        Object[][] data = {
-            {"Laptop", "Electronic", new Double(1000.99), new Integer(1000)},
-            {"Iphone", "Electronic", new Double(899.99), new Integer(510)},
-            {"Coat", "Clothing", new Double(10.50), new Integer(999)},
-            {"Desk", "Home", new Double(79.99), new Integer(501)}
-        };
+        defaultTableModel = new DefaultTableModel(columNames,0);
 
         // CODE CREDIT: Code from Demo in Java Oracle Documentation that was given to us
-        // TODO: Ask TA if this is OK
-        JTable table = new JTable(data, name) {
+        table = new JTable(defaultTableModel) {
             protected JTableHeader createDefaultTableHeader() {
                 return new JTableHeader(columnModel) {
                     public String getToolTipText(MouseEvent e) {
