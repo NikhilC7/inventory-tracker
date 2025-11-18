@@ -45,33 +45,11 @@ public class InventoryPannel extends JPanel implements ActionListener {
     }
 
     public void actionPerformed(ActionEvent e) {
-        int selectedRow = table.getSelectedRow();
+
         if (e.getSource() == addItemButton) {
-            String inputName = JOptionPane.showInputDialog("What is the Name of the Item?");
-            String inputCategory = JOptionPane.showInputDialog("What is the Category of the Item?");
-            String inputInStockString = JOptionPane.showInputDialog("How much of the Item is in stock? (int value)");
-            int inputInStock = Integer.parseInt(inputInStockString);
-            String inputSellingPriceString = JOptionPane.showInputDialog(
-                        "What is the selling price of this Item. (int or double)");
-            double inputSellingPrice = Double.parseDouble(inputSellingPriceString);
-            
-            catalog.addItem(new Item(inputName, inputCategory, inputInStock, inputSellingPrice));
-            String[] displayInput = {inputName, inputCategory, inputInStockString, inputSellingPriceString};
-            defaultTableModel.addRow(displayInput);
-
-
+            makeItem();
         } else if (e.getSource() == removeItemButton) {
-            String inputName = JOptionPane.showInputDialog("What is the name of the Item you would like to remove?");
-            
-            for (int i = 0; defaultTableModel.getRowCount() > i; i++) {
-                Object dataObject = defaultTableModel.getValueAt(i, 0);
-                String data = (String) dataObject;
-                if (data.equals(inputName)) {
-                    defaultTableModel.removeRow(i);
-                }
-            }
-           
-            
+            removeItem();
         } else {
             throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
         }
@@ -93,4 +71,28 @@ public class InventoryPannel extends JPanel implements ActionListener {
         add(updateItemButton);
     }
     
+    public void makeItem() {
+        String inputName = JOptionPane.showInputDialog("What is the Name of the Item?");
+        String inputCategory = JOptionPane.showInputDialog("What is the Category of the Item?");
+        String inputInStockString = JOptionPane.showInputDialog("How much of the Item is in stock? (int value)");
+        int inputInStock = Integer.parseInt(inputInStockString);
+        String inputSellingPriceString = JOptionPane.showInputDialog(
+                        "What is the selling price of this Item. (int or double)");
+        double inputSellingPrice = Double.parseDouble(inputSellingPriceString);
+        catalog.addItem(new Item(inputName, inputCategory, inputInStock, inputSellingPrice));
+        String[] displayInput = {inputName, inputCategory, inputInStockString, inputSellingPriceString};
+        defaultTableModel.addRow(displayInput);
+    }
+
+    public void removeItem() {
+        String inputName = JOptionPane.showInputDialog("What is the name of the Item you would like to remove?");
+            
+        for (int i = 0; defaultTableModel.getRowCount() > i; i++) {
+            Object dataObject = defaultTableModel.getValueAt(i, 0);
+            String data = (String) dataObject;
+            if (data.equals(inputName)) {
+                defaultTableModel.removeRow(i);
+            }
+        }
+    }
 }
