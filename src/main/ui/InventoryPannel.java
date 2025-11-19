@@ -19,6 +19,8 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
     JButton updateItemButton;
     JButton findItemButton;
     JButton displayInGivenCatagory;
+    JButton saveButton;
+    JButton reloadDataButton;
 
     private InventoryPannel inventoryPannel;
     private DefaultTableModel defaultTableModel;
@@ -33,6 +35,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         showRemoveItemButton();
         showUpdateItemButton();
         showFindItemButton();
+        showSaveButton();
 
         this.inventoryPannel = inventoryPannel;
         this.defaultTableModel = defaultTableModel;
@@ -63,6 +66,12 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         addItemButton.addActionListener(this);
 
         add(addItemButton);
+    }
+
+    public void showSaveButton() {
+        saveButton = new JButton("Save the Catalog");
+        saveButton.addActionListener(this);
+        add(saveButton);
     }
 
     public void showRemoveItemButton() {
@@ -191,6 +200,12 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
 
     public void displayStockStatus() {
         
+    }
+
+    @Override
+    public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus,
+            int row, int column) {
+        throw new UnsupportedOperationException("Unimplemented method 'getTableCellRendererComponent'");
     }
 
 }

@@ -18,7 +18,7 @@ import java.util.Scanner;
 
 // Code taken from SpaceInvaders example project
 // Represents the interactive UI display the user interacts with
-public class InventoryScreen extends JFrame {
+public class InventoryScreen extends JFrame implements ActionListener {
 
     private static final String HEADER_TEXT = "Inventory Tracker";
     private static final String LOADING_TEXT = "Save and Re-Load Here";
@@ -28,6 +28,9 @@ public class InventoryScreen extends JFrame {
     private InventoryPannel inventoryPannel;
     private DefaultTableModel defaultTableModel;
     private JTable table;
+
+    private JButton saveButton;
+    private JButton loadButton;
 
     private Catalog catalog;
 
@@ -61,6 +64,16 @@ public class InventoryScreen extends JFrame {
         centerOnScreen();
     }
 
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == saveButton) {
+            // TODO
+        } else if (e.getSource() == loadButton) {
+            // TODO
+        }
+
+    }
+
+
     // Centres frame on desktop
 	// modifies: this
 	// EFFECTS:  location of frame is set so frame is centred on desktop
@@ -85,12 +98,20 @@ public class InventoryScreen extends JFrame {
     private void loadSaveingButtons() {
         loadingLable = new JLabel(LOADING_TEXT, SwingConstants.CENTER);
         loadingLable.setFont(new Font("Comics Sans MS", Font.BOLD, 24));
+        
+        saveButton = new JButton("Save your Catalog");
+        loadButton = new JButton("Re-load past saved Catalog");
+        saveButton.addActionListener(this);
+        loadButton.addActionListener(this);
 
-        JPanel bottom = new JPanel();
-        bottom.setLayout(new BorderLayout());
+        JPanel underTable = new JPanel();
+        underTable.setLayout(new BorderLayout());
         inventoryPannel = new InventoryPannel(inventoryPannel, defaultTableModel, table, catalog);
-        bottom.add(loadingLable, BorderLayout.NORTH);
-        add(bottom, BorderLayout.SOUTH);
+        underTable.add(loadingLable, BorderLayout.NORTH);
+        underTable.add(saveButton);
+        underTable.add(loadButton);
+        
+        add(underTable, BorderLayout.SOUTH);
     }
 
 
