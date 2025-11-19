@@ -127,7 +127,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
             Object dataObject = defaultTableModel.getValueAt(i, 0);
             String data = (String) dataObject;
             if (data.equals(inputName)) {
-                Object itemStock = defaultTableModel.getValueAt(i, 3);
+                Object itemStock = defaultTableModel.getValueAt(i, 2);
                 int itemPriceInt = Integer.parseInt((String) itemStock);
                 String inputIncDec = JOptionPane.showInputDialog(
                         "Do you want to increase or Decrease the stock? I for increase d for decrease:");
@@ -151,7 +151,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         int inputIncInt = Integer.parseInt(inputInc);
         inputIncInt = itemPriceInt + inputIncInt;
         String casted = String.valueOf(inputIncInt);
-        defaultTableModel.setValueAt(casted, i, 3);
+        defaultTableModel.setValueAt(casted, i, 2);
         
         // update catalog
         Item updateItem = catalog.getItem(inputName);
@@ -169,7 +169,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
             inputDecInt = 0;
         }
         String casted = String.valueOf(inputDecInt);
-        defaultTableModel.setValueAt(casted, i, 3);
+        defaultTableModel.setValueAt(casted, i, 2);
 
         //update catalog
         Item updateItem = catalog.getItem(inputName);

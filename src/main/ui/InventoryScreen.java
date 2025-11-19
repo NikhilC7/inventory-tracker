@@ -10,11 +10,13 @@ import javax.swing.table.TableModel;
 import org.junit.Rule;
 
 import model.Catalog;
+import model.Item;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
 import java.awt.event.*;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 // Code taken from SpaceInvaders example project
@@ -41,8 +43,8 @@ public class InventoryScreen extends JFrame implements ActionListener {
 
     protected String[] columnToolTips = {"The Items Name",
                                          "The Items Catagory",
-                                         "The Items Selling Price ($)",
                                          "The Amount of Items Left in Stock",
+                                         "The Items Selling Pirce ($)",
                                          "Red means low stock, Green means not low on stock"};
                                          
     // Contructs main window
@@ -93,11 +95,27 @@ public class InventoryScreen extends JFrame implements ActionListener {
     }
 
     private void laodData() {
+        int rowCount = defaultTableModel.getRowCount();
+        for (int i = 0; rowCount > i; i++) {
+            defaultTableModel.removeRow(i);
+        }
         try {
             catalog = jsonReader.read();
             JOptionPane.showMessageDialog(
                     null, "Loaded the past Catalog from " 
                     + JSON_STORE, "Confirmation", JOptionPane.INFORMATION_MESSAGE);
+            
+            ArrayList<Item> everyItem;
+            everyItem = catalog.viewALl();
+            for (Item i : everyItem) {
+                Object name = (String) i.getName();
+                Object cat = (String) i.getCateogry();
+                Object inStock = i.getInStock();
+                Object sellingPrice = i.getsellingPrice();
+                Object[] add = {name, cat, inStock, sellingPrice};
+                defaultTableModel.addRow(add);
+            }
+
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
@@ -150,7 +168,7 @@ public class InventoryScreen extends JFrame implements ActionListener {
 
         JPanel middle = new JPanel();
 
-        String[] columNames = {"Name", "Catagory", "Selling Price", "Amount In Stock", "Stock Status"};
+        String[] columNames = {"Name", "Catagory", "Amount In Stock", "Selling Price", "Stock Status"};
 
         defaultTableModel = new DefaultTableModel(columNames,0);
 
