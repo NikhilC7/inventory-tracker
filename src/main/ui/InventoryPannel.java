@@ -114,18 +114,48 @@ public class InventoryPannel extends JPanel implements ActionListener {
                 String inputIncDec = JOptionPane.showInputDialog(
                         "Do you want to increase or Decrease the stock? I for increase d for decrease:");
                 if (inputIncDec.equals("i")) {  
-                    String inputInc = JOptionPane.showInputDialog("By how much?");
-                    int inputIncInt = Integer.parseInt(inputInc);
-                    inputIncInt = itemPriceInt + inputIncInt;
-                    String casted = String.valueOf(inputIncInt);
-                    defaultTableModel.setValueAt(casted, i, 3);
+                    addStockAction(itemPriceInt, i, inputName);
+                } else if (inputIncDec.equals("d")) {
+                    removeStockAction(itemPriceInt, i, inputName);
+                } else {
+                    // nothing
                 }
-
-            } else if (data.equals("d")) {
-                // TODO
             }
         }
 
     }
     
+    // EFFECTS: helper method for updateItemStock that changes the table and updates Catalog
+    public void addStockAction(int itemPriceInt, int i, String inputName) {
+
+        // update table
+        String inputInc = JOptionPane.showInputDialog("By how much?");
+        int inputIncInt = Integer.parseInt(inputInc);
+        inputIncInt = itemPriceInt + inputIncInt;
+        String casted = String.valueOf(inputIncInt);
+        defaultTableModel.setValueAt(casted, i, 3);
+        
+        // update catalog
+        Item updateItem = catalog.getItem(inputName);
+        updateItem.updateAdded(itemPriceInt);
+
+    }
+
+    public void removeStockAction(int itemPriceInt, int i, String inputName) {
+
+        // update table
+        String inputInc = JOptionPane.showInputDialog("By how much?");
+        int inputDecInt = Integer.parseInt(inputInc);
+        inputDecInt = itemPriceInt - inputDecInt;
+        if (inputDecInt < 0) {
+            inputDecInt = 0;
+        }
+        String casted = String.valueOf(inputDecInt);
+        defaultTableModel.setValueAt(casted, i, 3);
+
+        //update catalog
+        Item updateItem = catalog.getItem(inputName);
+        updateItem.updateSold(itemPriceInt);
+
+    }
 }
