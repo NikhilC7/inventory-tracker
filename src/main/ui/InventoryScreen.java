@@ -105,7 +105,7 @@ public class InventoryScreen extends JFrame implements ActionListener {
         loadButton.addActionListener(this);
 
         JPanel underTable = new JPanel();
-        underTable.setLayout(new BorderLayout());
+        underTable.setLayout(new FlowLayout(FlowLayout.CENTER));
         inventoryPannel = new InventoryPannel(inventoryPannel, defaultTableModel, table, catalog);
         underTable.add(loadingLable, BorderLayout.NORTH);
         underTable.add(saveButton);
