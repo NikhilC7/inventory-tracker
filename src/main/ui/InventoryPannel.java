@@ -21,6 +21,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
     JButton displayInGivenCatagory;
     JButton saveButton;
     JButton reloadDataButton;
+    JButton removeAllButton;
 
     private InventoryPannel inventoryPannel;
     private DefaultTableModel defaultTableModel;
@@ -35,6 +36,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         showRemoveItemButton();
         showUpdateItemButton();
         showFindItemButton();
+        showRemoveAllButton();
 
         this.inventoryPannel = inventoryPannel;
         this.defaultTableModel = defaultTableModel;
@@ -52,11 +54,19 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
             updateItemStock();
         } else if (e.getSource() == findItemButton) {
             findSpecificItem();
+        } else if (e.getSource() == removeAllButton) {
+            defaultTableModel.setRowCount(0);
         } else {
             throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
         }
 
     }    
+
+    public void showRemoveAllButton() {
+        removeAllButton = new JButton("Clear the Catalog");
+        removeAllButton.addActionListener(this);
+        add(removeAllButton);
+    }
     
     public void showAddItemButton() {
         addItemButton = new JButton("Add Item");
