@@ -16,6 +16,7 @@ public class InventoryPannel extends JPanel implements ActionListener {
     JButton removeItemButton;
     JButton updateItemButton;
     JButton findItemButton;
+    JButton displayInGivenCatagory;
 
     private InventoryPannel inventoryPannel;
     private DefaultTableModel defaultTableModel;
@@ -30,6 +31,7 @@ public class InventoryPannel extends JPanel implements ActionListener {
         showRemoveItemButton();
         showUpdateItemButton();
         showFindItemButton();
+        showDisplayGiven();
 
         this.inventoryPannel = inventoryPannel;
         this.defaultTableModel = defaultTableModel;
@@ -47,6 +49,8 @@ public class InventoryPannel extends JPanel implements ActionListener {
             updateItemStock();
         } else if (e.getSource() == findItemButton) {
             findSpecificItem();
+        } else if (e.getSource() == displayInGivenCatagory) {
+            displayItemsInGivenCatagory();
         } else {
             throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
         }
@@ -85,6 +89,14 @@ public class InventoryPannel extends JPanel implements ActionListener {
 
         findItemButton.addActionListener(this);
         add(findItemButton);
+    }
+
+    public void showDisplayGiven() {
+        displayInGivenCatagory = new JButton("Filter Items by Catagory");
+        displayInGivenCatagory.setMnemonic(KeyEvent.VK_G);
+
+        displayInGivenCatagory.addActionListener(this);
+        add(displayInGivenCatagory);
     }
     
     public void makeItem() {
@@ -182,8 +194,6 @@ public class InventoryPannel extends JPanel implements ActionListener {
                         + e.getName() + "\n Catagory: " + e.getCateogry() + "\n Selling Price: " 
                         + e.getsellingPrice() + "\n Amount In Stock: " + e.getInStock());                              
             }
-    
         }
-
     }
 }
