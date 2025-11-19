@@ -14,12 +14,14 @@ import persistence.JsonReader;
 import persistence.JsonWriter;
 
 import java.awt.event.*;
+import java.io.IOException;
 import java.util.Scanner;
 
 // Code taken from SpaceInvaders example project
 // Represents the interactive UI display the user interacts with
 public class InventoryScreen extends JFrame implements ActionListener {
 
+    public static final String JSON_STORE = "./data/catalog.json";
     private static final String HEADER_TEXT = "Inventory Tracker";
     private static final String LOADING_TEXT = "Save and Re-Load Here";
 
@@ -28,6 +30,9 @@ public class InventoryScreen extends JFrame implements ActionListener {
     private InventoryPannel inventoryPannel;
     private DefaultTableModel defaultTableModel;
     private JTable table;
+
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     private JButton saveButton;
     private JButton loadButton;
@@ -47,6 +52,8 @@ public class InventoryScreen extends JFrame implements ActionListener {
         super("Inventory Tracker");
 
         catalog = new Catalog();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setPreferredSize(new Dimension(1000,750));
@@ -66,11 +73,24 @@ public class InventoryScreen extends JFrame implements ActionListener {
 
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == saveButton) {
-            // TODO
+            saveCatalog();
         } else if (e.getSource() == loadButton) {
             // TODO
         }
 
+    }
+
+    private void saveCatalog() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(catalog);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(
+                    null, "Saved the current Catalog to " + JSON_STORE 
+                    + "!", "Confirmation", JOptionPane.ERROR_MESSAGE);
+        } catch (IOException e) {
+            System.out.println("UNable to read from file: " + JSON_STORE);
+        }
     }
 
 
@@ -145,6 +165,7 @@ public class InventoryScreen extends JFrame implements ActionListener {
         add(middle, BorderLayout.CENTER);
 
     }
+  
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(InventoryScreen::new);

@@ -35,7 +35,6 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         showRemoveItemButton();
         showUpdateItemButton();
         showFindItemButton();
-        showSaveButton();
 
         this.inventoryPannel = inventoryPannel;
         this.defaultTableModel = defaultTableModel;
@@ -66,12 +65,6 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         addItemButton.addActionListener(this);
 
         add(addItemButton);
-    }
-
-    public void showSaveButton() {
-        saveButton = new JButton("Save the Catalog");
-        saveButton.addActionListener(this);
-        add(saveButton);
     }
 
     public void showRemoveItemButton() {
@@ -196,10 +189,6 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
                         + e.getsellingPrice() + "\n Amount In Stock: " + e.getInStock());                              
             }
         }
-    }
-
-    public void displayStockStatus() {
-        
     }
 
     @Override
