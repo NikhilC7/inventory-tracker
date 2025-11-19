@@ -15,6 +15,7 @@ public class InventoryPannel extends JPanel implements ActionListener {
     JButton addItemButton;
     JButton removeItemButton;
     JButton updateItemButton;
+    JButton findItemButton;
 
     private InventoryPannel inventoryPannel;
     private DefaultTableModel defaultTableModel;
@@ -28,20 +29,12 @@ public class InventoryPannel extends JPanel implements ActionListener {
         showAddItemButton();
         showRemoveItemButton();
         showUpdateItemButton();
+        showFindItemButton();
 
         this.inventoryPannel = inventoryPannel;
         this.defaultTableModel = defaultTableModel;
         this.table = table;
         this.catalog = catalog;
-    }
-
-    public void showAddItemButton() {
-        addItemButton = new JButton("Add Item");
-        addItemButton.setMnemonic(KeyEvent.VK_I);
-
-        addItemButton.addActionListener(this);
-
-        add(addItemButton);
     }
 
     public void actionPerformed(ActionEvent e) {
@@ -52,10 +45,21 @@ public class InventoryPannel extends JPanel implements ActionListener {
             removeItem();
         } else if (e.getSource() == updateItemButton) {
             updateItemStock();
+        } else if (e.getSource() == findItemButton) {
+            findSpecificItem();
         } else {
             throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
         }
 
+    }    
+    
+    public void showAddItemButton() {
+        addItemButton = new JButton("Add Item");
+        addItemButton.setMnemonic(KeyEvent.VK_I);
+
+        addItemButton.addActionListener(this);
+
+        add(addItemButton);
     }
 
     public void showRemoveItemButton() {
@@ -69,10 +73,18 @@ public class InventoryPannel extends JPanel implements ActionListener {
 
     public void showUpdateItemButton() {
         updateItemButton = new JButton("Update Amount In Stock");
-        addItemButton.setMnemonic(KeyEvent.VK_U);
+        addItemButton.setMnemonic(KeyEvent.VK_D);
 
         updateItemButton.addActionListener(this);
         add(updateItemButton);
+    }
+
+    public void showFindItemButton() {
+        findItemButton = new JButton("Search for a specific Item");
+        addItemButton.setMnemonic(KeyEvent.VK_F);
+
+        findItemButton.addActionListener(this);
+        add(findItemButton);
     }
     
     public void makeItem() {
@@ -156,6 +168,22 @@ public class InventoryPannel extends JPanel implements ActionListener {
         //update catalog
         Item updateItem = catalog.getItem(inputName);
         updateItem.updateSold(itemPriceInt);
+
+    }
+
+    public void findSpecificItem() {
+        String inputName = JOptionPane.showInputDialog("What is the Item you are trying to find?");
+        for (int i = 0; defaultTableModel.getRowCount() > i; i++) {
+            Object dataObject = defaultTableModel.getValueAt(i, 0);
+            String data = (String) dataObject;
+            if (data.equals(inputName)) {
+                Item e = catalog.getItem(inputName);
+                JOptionPane.showMessageDialog(table, "Item Found in Catalog! \n Name: "
+                        + e.getName() + "\n Catagory: " + e.getCateogry() + "\n Selling Price: " 
+                        + e.getsellingPrice() + "\n Amount In Stock: " + e.getInStock());                              
+            }
+    
+        }
 
     }
 }
