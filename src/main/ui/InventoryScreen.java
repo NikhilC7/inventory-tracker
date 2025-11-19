@@ -75,9 +75,8 @@ public class InventoryScreen extends JFrame implements ActionListener {
         if (e.getSource() == saveButton) {
             saveCatalog();
         } else if (e.getSource() == loadButton) {
-            // TODO
+            laodData();;
         }
-
     }
 
     private void saveCatalog() {
@@ -87,9 +86,20 @@ public class InventoryScreen extends JFrame implements ActionListener {
             jsonWriter.close();
             JOptionPane.showMessageDialog(
                     null, "Saved the current Catalog to " + JSON_STORE 
-                    + "!", "Confirmation", JOptionPane.ERROR_MESSAGE);
+                    + "!", "Confirmation", JOptionPane.INFORMATION_MESSAGE);
         } catch (IOException e) {
             System.out.println("UNable to read from file: " + JSON_STORE);
+        }
+    }
+
+    private void laodData() {
+        try {
+            catalog = jsonReader.read();
+            JOptionPane.showMessageDialog(
+                    null, "Loaded the past Catalog from " 
+                    + JSON_STORE, "Confirmation", JOptionPane.INFORMATION_MESSAGE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
 
