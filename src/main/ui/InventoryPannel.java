@@ -4,6 +4,7 @@ import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.*;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableCellRenderer;
 
 import model.Catalog;
 import model.Item;
@@ -11,7 +12,7 @@ import model.Item;
 import java.awt.event.*;
 import java.util.ArrayList;
 
-public class InventoryPannel extends JPanel implements ActionListener {
+public class InventoryPannel extends JPanel implements ActionListener, TableCellRenderer {
 
     JButton addItemButton;
     JButton removeItemButton;
@@ -100,6 +101,7 @@ public class InventoryPannel extends JPanel implements ActionListener {
         catalog.addItem(new Item(inputName, inputCategory, inputInStock, inputSellingPrice));
         String[] displayInput = {inputName, inputCategory, inputInStockString, inputSellingPriceString};
         defaultTableModel.addRow(displayInput);
+
     }
 
     public void removeItem() {
@@ -187,19 +189,8 @@ public class InventoryPannel extends JPanel implements ActionListener {
         }
     }
 
-    public void displayItemsInGivenCatagory() {
-        String inputCategory = JOptionPane.showInputDialog("For what catagory would you like to see?");
-        for (int i = 0; defaultTableModel.getRowCount() > i; i++) {
-            Object dataObject = defaultTableModel.getValueAt(i, 1);
-            String data = (String) dataObject;
-            ArrayList<Item> catList = new ArrayList<>();
-            if (data.equals(inputCategory)) {
-                Item e = catalog.getItem((String) defaultTableModel.getValueAt(i, 0));
-                catList.add(e);
-            }
-
-            JOptionPane.showMessageDialog(table, printInCatagory(catList));
-        }
+    public void displayStockStatus() {
+        
     }
 
 }
