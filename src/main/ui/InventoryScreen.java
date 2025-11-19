@@ -34,7 +34,8 @@ public class InventoryScreen extends JFrame {
     protected String[] columnToolTips = {"The Items Name",
                                          "The Items Catagory",
                                          "The Items Selling Price ($)",
-                                         "The Amount of Items Left in Stock",};
+                                         "The Amount of Items Left in Stock",
+                                         "Red means low stock, Green means not low on stock"};
                                          
     // Contructs main window
     // EFFECTS: sets up window in which the tracking system
@@ -98,7 +99,7 @@ public class InventoryScreen extends JFrame {
 
         JPanel middle = new JPanel();
 
-        String[] columNames = {"Name", "Catagory", "Selling Price", "Amount In Stock"};
+        String[] columNames = {"Name", "Catagory", "Selling Price", "Amount In Stock", "Stock Status"};
 
         defaultTableModel = new DefaultTableModel(columNames,0);
 

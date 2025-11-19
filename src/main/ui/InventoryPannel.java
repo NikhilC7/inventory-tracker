@@ -9,6 +9,7 @@ import model.Catalog;
 import model.Item;
 
 import java.awt.event.*;
+import java.util.ArrayList;
 
 public class InventoryPannel extends JPanel implements ActionListener {
 
@@ -31,7 +32,6 @@ public class InventoryPannel extends JPanel implements ActionListener {
         showRemoveItemButton();
         showUpdateItemButton();
         showFindItemButton();
-        showDisplayGiven();
 
         this.inventoryPannel = inventoryPannel;
         this.defaultTableModel = defaultTableModel;
@@ -49,8 +49,6 @@ public class InventoryPannel extends JPanel implements ActionListener {
             updateItemStock();
         } else if (e.getSource() == findItemButton) {
             findSpecificItem();
-        } else if (e.getSource() == displayInGivenCatagory) {
-            displayItemsInGivenCatagory();
         } else {
             throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
         }
@@ -89,14 +87,6 @@ public class InventoryPannel extends JPanel implements ActionListener {
 
         findItemButton.addActionListener(this);
         add(findItemButton);
-    }
-
-    public void showDisplayGiven() {
-        displayInGivenCatagory = new JButton("Filter Items by Catagory");
-        displayInGivenCatagory.setMnemonic(KeyEvent.VK_G);
-
-        displayInGivenCatagory.addActionListener(this);
-        add(displayInGivenCatagory);
     }
     
     public void makeItem() {
@@ -196,4 +186,20 @@ public class InventoryPannel extends JPanel implements ActionListener {
             }
         }
     }
+
+    public void displayItemsInGivenCatagory() {
+        String inputCategory = JOptionPane.showInputDialog("For what catagory would you like to see?");
+        for (int i = 0; defaultTableModel.getRowCount() > i; i++) {
+            Object dataObject = defaultTableModel.getValueAt(i, 1);
+            String data = (String) dataObject;
+            ArrayList<Item> catList = new ArrayList<>();
+            if (data.equals(inputCategory)) {
+                Item e = catalog.getItem((String) defaultTableModel.getValueAt(i, 0));
+                catList.add(e);
+            }
+
+            JOptionPane.showMessageDialog(table, printInCatagory(catList));
+        }
+    }
+
 }
