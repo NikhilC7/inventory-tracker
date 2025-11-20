@@ -36,3 +36,7 @@ At UBC I am pursuing a double major is CS and Business *BUCS*. So, I am eager to
 - As a user, I want to be able to save my Catalog before exiting the application (if I choose so).
 - As a user, I want to be prompted to load in my past catalog list when opening the application (if I choose so).
 
+## Instructions for End User
+- You can view the panel that displays Xs (Items) that haev already been added to the Y (catalog) by looking that the table in the center of the screen.
+- You can generate the first required action related to the user story 'adding multiple Xs to a Y' by clicking the 'Add Item' button on the top of the screen.
+- You can generate the second required action by searching for a specific 

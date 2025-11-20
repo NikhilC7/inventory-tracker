@@ -23,6 +23,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
     JButton saveButton;
     JButton reloadDataButton;
     JButton removeAllButton;
+    JButton displayInCategory;
 
     private InventoryPannel inventoryPannel;
     private DefaultTableModel defaultTableModel;
@@ -37,6 +38,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         showRemoveItemButton();
         showUpdateItemButton();
         showFindItemButton();
+        showDisplayCat();
         showRemoveAllButton();
 
         this.inventoryPannel = inventoryPannel;
@@ -58,11 +60,20 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
             findSpecificItem();
         } else if (e.getSource() == removeAllButton) {
             defaultTableModel.setRowCount(0);
+        } else if (e.getSource() == displayInCategory) {
+            displayAllInCategory();
         } else {
             throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
         }
 
     }    
+
+    public void showDisplayCat() {
+        displayInCategory = new JButton("View All Item in a Category");
+        displayInCategory.addActionListener(this);
+        add(displayInCategory);
+
+    }
 
     // EFFECTS: displays the Remove all Button on screen
     public void showRemoveAllButton() {
@@ -220,6 +231,30 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
                         + e.getsellingPrice() + "\n Amount In Stock: " + e.getInStock());                              
             }
         }
+    }
+
+    // EFFECTS: displays all the found items in the given category by the user      
+    public void displayAllInCategory() {
+        String inputCat = JOptionPane.showInputDialog("For what Category do you want to see all the items of?");
+        ArrayList<String> tempList = new ArrayList<>();
+    
+        for (int i = 0; defaultTableModel.getRowCount() > i; i++) {
+            String data = (String)defaultTableModel.getValueAt(i, 1);
+            if (data.equals(inputCat)) {
+                String inputName = (String)defaultTableModel.getValueAt(i, 0);
+                Item e = catalog.getItem(inputName);
+                String tempName = e.getName();
+                tempList.add(tempName);                           
+            }
+        }
+
+        String finalMessage = "";
+        for (String s : tempList) {
+            finalMessage = finalMessage + s + ", ";
+        }
+
+        JOptionPane.showMessageDialog(table, "Here are all of the Items in the given Cateogry!\n" + finalMessage);
+
     }
 
     // EFFECTS: sets up the table with the Jtable and deafaultTableModel

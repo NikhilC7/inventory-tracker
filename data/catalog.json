@@ -1,6 +1,20 @@
-{"items": [{
-    "sellingPrice": 1,
-    "name": "a",
-    "inStock": 0,
-    "category": "a"
-}]}
+{"items": [
+    {
+        "sellingPrice": 100,
+        "name": "Iphone",
+        "inStock": 10,
+        "category": "e"
+    },
+    {
+        "sellingPrice": 6,
+        "name": "Laptop",
+        "inStock": 4,
+        "category": "e"
+    },
+    {
+        "sellingPrice": 5,
+        "name": "WaterBottle",
+        "inStock": 12,
+        "category": "school"
+    }
+]}

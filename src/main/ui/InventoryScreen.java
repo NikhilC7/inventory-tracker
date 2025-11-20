@@ -98,10 +98,8 @@ public class InventoryScreen extends JFrame implements ActionListener {
 
     // EFFECTS: re-loads the catalog into the table
     private void laodData() {
-        int rowCount = defaultTableModel.getRowCount();
-        for (int i = 0; rowCount > i; i++) {
-            defaultTableModel.removeRow(i);
-        }
+        defaultTableModel.setRowCount(0);
+     
         try {
             catalog = jsonReader.read();
             JOptionPane.showMessageDialog(
