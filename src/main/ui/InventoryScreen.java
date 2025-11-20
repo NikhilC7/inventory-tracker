@@ -73,6 +73,7 @@ public class InventoryScreen extends JFrame implements ActionListener {
         centerOnScreen();
     }
 
+    // EFFECTS: preforms an action based on the user event
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == saveButton) {
             saveCatalog();
@@ -81,6 +82,7 @@ public class InventoryScreen extends JFrame implements ActionListener {
         }
     }
 
+    // EFFECTS: saves the user catalog in the table
     private void saveCatalog() {
         try {
             jsonWriter.open();
@@ -94,6 +96,7 @@ public class InventoryScreen extends JFrame implements ActionListener {
         }
     }
 
+    // EFFECTS: re-loads the catalog into the table
     private void laodData() {
         int rowCount = defaultTableModel.getRowCount();
         for (int i = 0; rowCount > i; i++) {
@@ -130,6 +133,7 @@ public class InventoryScreen extends JFrame implements ActionListener {
         setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
     }
 
+    //
     // EFFECTS: creates a title for the application
     private void loadTopOfScreen() {
         titleLabel = new JLabel(HEADER_TEXT, SwingConstants.CENTER);
@@ -143,6 +147,7 @@ public class InventoryScreen extends JFrame implements ActionListener {
         add(top, BorderLayout.NORTH);
     }
 
+    // EFFECTS: loads the save button 
     private void loadSaveingButtons() {
         loadingLable = new JLabel(LOADING_TEXT, SwingConstants.CENTER);
         loadingLable.setFont(new Font("Comics Sans MS", Font.BOLD, 24));
@@ -195,6 +200,7 @@ public class InventoryScreen extends JFrame implements ActionListener {
     }
   
 
+    // EFFECTS: runs the program
     public static void main(String[] args) {
         SwingUtilities.invokeLater(InventoryScreen::new);
     }

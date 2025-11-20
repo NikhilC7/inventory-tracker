@@ -1,20 +1,6 @@
-{"items": [
-    {
-        "sellingPrice": 1,
-        "name": "d",
-        "inStock": 1,
-        "category": "d"
-    },
-    {
-        "sellingPrice": 0,
-        "name": "gkjge",
-        "inStock": 100,
-        "category": "gele"
-    },
-    {
-        "sellingPrice": 8,
-        "name": "dksjgldg",
-        "inStock": 6,
-        "category": "m"
-    }
-]}
+{"items": [{
+    "sellingPrice": 1,
+    "name": "a",
+    "inStock": 0,
+    "category": "a"
+}]}

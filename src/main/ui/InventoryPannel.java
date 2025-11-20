@@ -12,6 +12,7 @@ import model.Item;
 import java.awt.event.*;
 import java.util.ArrayList;
 
+// Represents the interactive display that adds to the main pannel 
 public class InventoryPannel extends JPanel implements ActionListener, TableCellRenderer {
 
     JButton addItemButton;
@@ -44,6 +45,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         this.catalog = catalog;
     }
 
+    // EFFECTS: preforms an action based on the user event
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == addItemButton) {
@@ -62,12 +64,14 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
 
     }    
 
+    // EFFECTS: displays the Remove all Button on screen
     public void showRemoveAllButton() {
         removeAllButton = new JButton("Clear the Catalog");
         removeAllButton.addActionListener(this);
         add(removeAllButton);
     }
     
+    // EFFECTS: displays the add item button on screen
     public void showAddItemButton() {
         addItemButton = new JButton("Add Item");
         addItemButton.setMnemonic(KeyEvent.VK_I);
@@ -77,6 +81,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         add(addItemButton);
     }
 
+    // EFFECTS: displays the remove item button on screen
     public void showRemoveItemButton() {
         removeItemButton = new JButton("Remove Item");
         removeItemButton.setMnemonic(KeyEvent.VK_R);
@@ -86,6 +91,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
 
     }
 
+    // EFFECTS: displays the update item button on screen
     public void showUpdateItemButton() {
         updateItemButton = new JButton("Update Amount In Stock");
         addItemButton.setMnemonic(KeyEvent.VK_D);
@@ -94,6 +100,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         add(updateItemButton);
     }
 
+    // EFFECTS: displays the find item button on screen
     public void showFindItemButton() {
         findItemButton = new JButton("Search for a specific Item");
         addItemButton.setMnemonic(KeyEvent.VK_F);
@@ -102,6 +109,9 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         add(findItemButton);
     }
     
+    // REQUIRES: name, catagory, instock, and selling price to be strings
+    // EFFECTS: makes the item based on user input and adds it to the catalog/table
+    // MODIFES: The catalog object and deafaultTableModel
     public void makeItem() {
         String inputName = JOptionPane.showInputDialog("What is the Name of the Item?");
         String inputCategory = JOptionPane.showInputDialog("What is the Category of the Item?");
@@ -116,6 +126,9 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
 
     }
 
+    // REQUIRES: name to be a string
+    // EFFECTS: removes the item based on user input and removes it to the catalog/table
+    // MODIFES: The catalog object and deafaultTableModel
     public void removeItem() {
         String inputName = JOptionPane.showInputDialog("What is the name of the Item you would like to remove?");
             
@@ -130,6 +143,9 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         }
     }
 
+    // REQUIRES: name to be a string
+    // EFFECTS: updates the stock of the item based on user input and updates it to the catalog/table
+    // MODIFES: The catalog object and deafaultTableModel    
     public void updateItemStock() {
         String inputName = JOptionPane.showInputDialog("For what Item would you like to change the stock of?");
 
@@ -153,6 +169,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
 
     }
     
+    
     // EFFECTS: helper method for updateItemStock that changes the table and updates Catalog
     public void addStockAction(int itemPriceInt, int i, String inputName) {
 
@@ -169,6 +186,9 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
 
     }
 
+    // REQUIRES: name to be a string
+    // EFFECTS: removes the stock of the item based on user input and updates it to the catalog/table
+    // MODIFES: The catalog object and deafaultTableModel   
     public void removeStockAction(int itemPriceInt, int i, String inputName) {
 
         // update table
@@ -187,6 +207,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
 
     }
 
+    // EFFECTS: displays the found item to the user in a different pannel
     public void findSpecificItem() {
         String inputName = JOptionPane.showInputDialog("What is the Item you are trying to find?");
         for (int i = 0; defaultTableModel.getRowCount() > i; i++) {
@@ -201,6 +222,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         }
     }
 
+    // EFFECTS: sets up the table with the Jtable and deafaultTableModel
     @Override
     public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus,
             int row, int column) {
