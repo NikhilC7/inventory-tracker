@@ -99,9 +99,10 @@ public class InventoryScreen extends JFrame implements ActionListener {
     // EFFECTS: re-loads the catalog into the table
     private void laodData() {
         defaultTableModel.setRowCount(0);
-     
+
         try {
             catalog = jsonReader.read();
+            inventoryPannel.updateCatalog(catalog);
             JOptionPane.showMessageDialog(
                     null, "Loaded the past Catalog from " 
                     + JSON_STORE, "Confirmation", JOptionPane.INFORMATION_MESSAGE);
@@ -109,19 +110,15 @@ public class InventoryScreen extends JFrame implements ActionListener {
             ArrayList<Item> everyItem;
             everyItem = catalog.viewALl();
             for (Item i : everyItem) {
-                Object name = (String) i.getName();
-                Object cat = (String) i.getCateogry();
-                Object inStock = i.getInStock();
-                Object sellingPrice = i.getsellingPrice();
-                Object[] add = {name, cat, inStock, sellingPrice};
-                defaultTableModel.addRow(add);
+                Object[] item = {(String)i.getName(), (String)i.getCateogry(), 
+                    String.valueOf(i.getInStock()), String.valueOf(i.getsellingPrice())}; 
+                defaultTableModel.addRow(item);
             }
 
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
-
 
     // Centres frame on desktop
 	// modifies: this
@@ -157,7 +154,6 @@ public class InventoryScreen extends JFrame implements ActionListener {
 
         JPanel underTable = new JPanel();
         underTable.setLayout(new FlowLayout(FlowLayout.CENTER));
-        inventoryPannel = new InventoryPannel(inventoryPannel, defaultTableModel, table, catalog);
         underTable.add(loadingLable, BorderLayout.NORTH);
         underTable.add(saveButton);
         underTable.add(loadButton);
@@ -195,12 +191,6 @@ public class InventoryScreen extends JFrame implements ActionListener {
         middle.add(scrollPane);
         add(middle, BorderLayout.CENTER);
 
-    }
-  
-
-    // EFFECTS: runs the program
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(InventoryScreen::new);
     }
 
 }

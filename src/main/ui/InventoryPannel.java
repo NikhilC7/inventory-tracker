@@ -1,8 +1,8 @@
 package ui;
 
 import java.awt.*;
+
 import javax.swing.*;
-import javax.swing.border.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableCellRenderer;
 
@@ -40,7 +40,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         showFindItemButton();
         showDisplayCat();
         showRemoveAllButton();
-
+        
         this.inventoryPannel = inventoryPannel;
         this.defaultTableModel = defaultTableModel;
         this.table = table;
@@ -52,6 +52,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
 
         if (e.getSource() == addItemButton) {
             makeItem();
+            showAddItemImage();
         } else if (e.getSource() == removeItemButton) {
             removeItem();
         } else if (e.getSource() == updateItemButton) {
@@ -68,6 +69,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
 
     }    
 
+    // EFFECTS: displays the show All in Catageory button
     public void showDisplayCat() {
         displayInCategory = new JButton("View All Item in a Category");
         displayInCategory.addActionListener(this);
@@ -119,6 +121,11 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         findItemButton.addActionListener(this);
         add(findItemButton);
     }
+
+    // EFFECTS: updates the catalog that is used to process data when the user re-loads it
+    public void updateCatalog(Catalog catalog) {
+        this.catalog = catalog;
+    }
     
     // REQUIRES: name, catagory, instock, and selling price to be strings
     // EFFECTS: makes the item based on user input and adds it to the catalog/table
@@ -165,13 +172,13 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
             String data = (String) dataObject;
             if (data.equals(inputName)) {
                 Object itemStock = defaultTableModel.getValueAt(i, 2);
-                int itemPriceInt = Integer.parseInt((String) itemStock);
+                int itemStockInt = Integer.parseInt((String) itemStock);
                 String inputIncDec = JOptionPane.showInputDialog(
                         "Do you want to increase or Decrease the stock? I for increase d for decrease:");
                 if (inputIncDec.equals("i")) {  
-                    addStockAction(itemPriceInt, i, inputName);
+                    addStockAction(itemStockInt, i, inputName);
                 } else if (inputIncDec.equals("d")) {
-                    removeStockAction(itemPriceInt, i, inputName);
+                    removeStockAction(itemStockInt, i, inputName);
                 } else {
                     // nothing
                 }
@@ -182,39 +189,40 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
     
     
     // EFFECTS: helper method for updateItemStock that changes the table and updates Catalog
-    public void addStockAction(int itemPriceInt, int i, String inputName) {
+    public void addStockAction(int itemStockInt, int i, String inputName) {
 
         // update table
         String inputInc = JOptionPane.showInputDialog("By how much?");
-        int inputIncInt = Integer.parseInt(inputInc);
-        inputIncInt = itemPriceInt + inputIncInt;
-        String casted = String.valueOf(inputIncInt);
-        defaultTableModel.setValueAt(casted, i, 2);
+        int stockToAdd = Integer.parseInt(inputInc);
+        stockToAdd = stockToAdd + itemStockInt;
+
+        defaultTableModel.setValueAt(String.valueOf(stockToAdd), i, 2);
         
         // update catalog
         Item updateItem = catalog.getItem(inputName);
-        updateItem.updateAdded(itemPriceInt);
+        updateItem.updateAdded(Integer.parseInt(inputInc));
 
     }
 
     // REQUIRES: name to be a string
     // EFFECTS: removes the stock of the item based on user input and updates it to the catalog/table
     // MODIFES: The catalog object and deafaultTableModel   
-    public void removeStockAction(int itemPriceInt, int i, String inputName) {
+    public void removeStockAction(int itemStockInt, int i, String inputName) {
 
         // update table
-        String inputInc = JOptionPane.showInputDialog("By how much?");
-        int inputDecInt = Integer.parseInt(inputInc);
-        inputDecInt = itemPriceInt - inputDecInt;
-        if (inputDecInt < 0) {
-            inputDecInt = 0;
+        String inputDec = JOptionPane.showInputDialog("By how much?");
+        int stockToRemove = Integer.parseInt(inputDec);
+        int updatedStock = itemStockInt - stockToRemove;
+
+        if (updatedStock < 0) {
+            updatedStock = 0;
         }
-        String casted = String.valueOf(inputDecInt);
-        defaultTableModel.setValueAt(casted, i, 2);
+
+        defaultTableModel.setValueAt(String.valueOf(updatedStock), i, 2);
 
         //update catalog
         Item updateItem = catalog.getItem(inputName);
-        updateItem.updateSold(itemPriceInt);
+        updateItem.updateSold(Integer.parseInt(inputDec));
 
     }
 
@@ -241,11 +249,16 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         for (int i = 0; defaultTableModel.getRowCount() > i; i++) {
             String data = (String)defaultTableModel.getValueAt(i, 1);
             if (data.equals(inputCat)) {
-                String inputName = (String)defaultTableModel.getValueAt(i, 0);
-                Item e = catalog.getItem(inputName);
+                Object inputName = defaultTableModel.getValueAt(i, 0);
+                Item e = catalog.getItem((String)inputName);
                 String tempName = e.getName();
                 tempList.add(tempName);                           
             }
+        }
+        
+        if (tempList.isEmpty()) {
+            JOptionPane.showMessageDialog(table, "Nothing was found in the given Category!");
+            return;
         }
 
         String finalMessage = "";
@@ -255,6 +268,12 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
 
         JOptionPane.showMessageDialog(table, "Here are all of the Items in the given Cateogry!\n" + finalMessage);
 
+    }
+
+    // EFFECTS: displays the image after item is added
+    public void showAddItemImage() {
+        ImageIcon image = new ImageIcon(getClass().getResource("yay.png"));
+        JOptionPane.showMessageDialog(table, image);
     }
 
     // EFFECTS: sets up the table with the Jtable and deafaultTableModel
