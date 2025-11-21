@@ -5,9 +5,6 @@ import javax.swing.*;
 import javax.swing.border.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
-import javax.swing.table.TableModel;
-
-import org.junit.Rule;
 
 import model.Catalog;
 import model.Item;
@@ -17,7 +14,6 @@ import persistence.JsonWriter;
 import java.awt.event.*;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 // Code taken from SpaceInvaders example project
 // Represents the interactive UI display the user interacts with
@@ -47,8 +43,7 @@ public class InventoryScreen extends JFrame implements ActionListener {
                                          "The Items Selling Pirce ($)"};
                                          
     // Contructs main window
-    // EFFECTS: sets up window in which the tracking system
-    //          will take place
+    // EFFECTS: sets up window in which the tracking system will take place
     public InventoryScreen() {
         super("Inventory Tracker");
 

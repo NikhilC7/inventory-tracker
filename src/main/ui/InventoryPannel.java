@@ -234,9 +234,13 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
             String data = (String) dataObject;
             if (data.equals(inputName)) {
                 Item e = catalog.getItem(inputName);
+                int stock = e.getInStock();
+                if (stock < 0) {
+                    stock = 0;
+                }
                 JOptionPane.showMessageDialog(table, "Item Found in Catalog! \n Name: "
                         + e.getName() + "\n Catagory: " + e.getCateogry() + "\n Selling Price: " 
-                        + e.getsellingPrice() + "\n Amount In Stock: " + e.getInStock());                              
+                        + e.getsellingPrice() + "\n Amount In Stock: " + stock);                              
             }
         }
     }
