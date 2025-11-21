@@ -21,7 +21,7 @@ public class InventoryScreen extends JFrame implements ActionListener {
 
     public static final String JSON_STORE = "./data/catalog.json";
     private static final String HEADER_TEXT = "Inventory Tracker";
-    private static final String LOADING_TEXT = "Save and Re-Load Here";
+    private static final String LOADING_TEXT = "Save and Re-Load Here: ";
 
     private JLabel titleLabel;
     private JLabel loadingLable;
