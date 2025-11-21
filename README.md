@@ -45,3 +45,4 @@ At UBC I am pursuing a double major is CS and Business *BUCS*. So, I am eager to
 - You can clear the entire catalog by clicking the 'Clear the Catalog' button.
 - As a user, I want to be able to load and save the state of the application with the 'save' button.
 - As a user I want to be able to re-load the previously saved state of the application with the 'load' button.
+- A user can view the visual componenet of the application by adding an item to the catalog, once this actions in done an image will appear.
