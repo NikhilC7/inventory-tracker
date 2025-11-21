@@ -122,7 +122,6 @@ public class InventoryScreen extends JFrame implements ActionListener {
         setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
     }
 
-    //
     // EFFECTS: creates a title for the application
     private void loadTopOfScreen() {
         titleLabel = new JLabel(HEADER_TEXT, SwingConstants.CENTER);

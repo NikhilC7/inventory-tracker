@@ -74,7 +74,6 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
         displayInCategory = new JButton("View All Item in a Category");
         displayInCategory.addActionListener(this);
         add(displayInCategory);
-
     }
 
     // EFFECTS: displays the Remove all Button on screen
