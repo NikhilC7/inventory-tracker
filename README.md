@@ -39,4 +39,9 @@ At UBC I am pursuing a double major is CS and Business *BUCS*. So, I am eager to
 ## Instructions for End User
 - You can view the panel that displays Xs (Items) that haev already been added to the Y (catalog) by looking that the table in the center of the screen.
 - You can generate the first required action related to the user story 'adding multiple Xs to a Y' by clicking the 'Add Item' button on the top of the screen.
-- You can generate the second required action by searching for a specific 
+- You can generate the second required action by searching for a all the items in a given catagorey by clicking the 'View All Item in a Category' button.
+- You can remove an item from the catalog and table by clicking the 'Remove Item' button.
+- You and update the amount of stock an item has by clicking the 'Update Amount In Stock' button.
+- You can clear the entire catalog by clicking the 'Clear the Catalog' button.
+- As a user, I want to be able to load and save the state of the application with the 'save' button.
+- As a user I want to be able to re-load the previously saved state of the application with the 'load' button.
