@@ -39,6 +39,17 @@ public class CatalogTest {
     }
 
     @Test
+    void testClear() {
+        testCatalog.addItem(testItem);
+        assertEquals(1, testCatalog.getSize());
+        testCatalog.addItem(testItem2);
+        testCatalog.addItem(testItem3);
+        assertEquals(3, testCatalog.getSize());
+        testCatalog.emptyCataog();
+        assertEquals(0, testCatalog.getSize());
+    }
+
+    @Test
     void testAddItem() {
         testCatalog.addItem(testItem);
         assertEquals(1, testCatalog.getSize());

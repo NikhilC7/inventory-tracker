@@ -58,6 +58,8 @@ public class Item implements Writable {
             sold--;
         }
 
+        EventLog.getInstance().logEvent(new Event("An Item's Stock has been decreased!"));
+
     }
 
     // REQUIRES: added > 0
@@ -69,6 +71,8 @@ public class Item implements Writable {
             inStock++;
             added--;
         }
+
+        EventLog.getInstance().logEvent(new Event("An Item's Stock has been increased!"));
 
     }
 

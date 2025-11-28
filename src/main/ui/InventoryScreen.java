@@ -7,17 +7,19 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 
 import model.Catalog;
+import model.EventLog;
 import model.Item;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
 import java.awt.event.*;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
 // Code taken from SpaceInvaders example project
 // Represents the interactive UI display the user interacts with
-public class InventoryScreen extends JFrame implements ActionListener {
+public class InventoryScreen extends JFrame implements ActionListener, WindowListener {
 
     public static final String JSON_STORE = "./data/catalog.json";
     private static final String HEADER_TEXT = "Inventory Tracker";
@@ -37,6 +39,8 @@ public class InventoryScreen extends JFrame implements ActionListener {
 
     private Catalog catalog;
 
+    private FileWriter fw;
+
     protected String[] columnToolTips = {"The Items Name",
                                          "The Items Catagory",
                                          "The Amount of Items Left in Stock",
@@ -46,16 +50,17 @@ public class InventoryScreen extends JFrame implements ActionListener {
     // EFFECTS: sets up window in which the tracking system will take place
     public InventoryScreen() {
         super("Inventory Tracker");
+        
 
         catalog = new Catalog();
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
         
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
         setPreferredSize(new Dimension(1000,750));
         ((JPanel) getContentPane()).setBorder(new EmptyBorder(13,13,13,13));
         setLayout(new BorderLayout());
 
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         loadTable();
         loadTopOfScreen();
         loadSaveingButtons();
@@ -65,6 +70,8 @@ public class InventoryScreen extends JFrame implements ActionListener {
         setVisible(true);
         setResizable(false);
         centerOnScreen();
+        addWindowListener(this);
+
     }
 
     // EFFECTS: preforms an action based on the user event
@@ -183,6 +190,46 @@ public class InventoryScreen extends JFrame implements ActionListener {
         scrollPane.setPreferredSize(new Dimension(900, 300));
         middle.add(scrollPane);
         add(middle, BorderLayout.CENTER);
+
+    }
+
+    @Override
+    public void windowOpened(WindowEvent e) {
+    }
+
+    @Override
+    public void windowClosing(WindowEvent e) {
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        printLog(EventLog.getInstance(), e);
+        
+    }
+
+    @Override
+    public void windowClosed(WindowEvent e) {
+
+    }
+
+    public void printLog(EventLog el, WindowEvent e) {
+        for (model.Event next : el) {
+            System.out.println(next.toString());
+            System.out.println("\n\n");
+        }
+    }
+
+    @Override
+    public void windowIconified(WindowEvent e) {
+    }
+
+    @Override
+    public void windowDeiconified(WindowEvent e) {
+    }
+
+    @Override
+    public void windowActivated(WindowEvent e) {
+    }
+
+    @Override
+    public void windowDeactivated(WindowEvent e) {
 
     }
 

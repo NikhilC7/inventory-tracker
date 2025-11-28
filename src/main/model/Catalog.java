@@ -18,11 +18,18 @@ public class Catalog implements Writable {
         itemCatalog = new ArrayList<>();
     }
 
+    // EFFECTS: clears the entire catlog, resetting it
+    public void emptyCataog() {
+        itemCatalog.clear();
+        EventLog.getInstance().logEvent(new Event("Catalag has been cleared!"));
+    }
+
     // REQUIRES: Item object
     // MODIFIES: this
     // EFFECTS: adds the given item to the Catalog
     public void addItem(Item item) {
         itemCatalog.add(item);
+        EventLog.getInstance().logEvent(new Event("An Item has been added to the Catalog!"));
     }
 
     // REQUIRES: Item object
@@ -30,6 +37,7 @@ public class Catalog implements Writable {
     // EFFECTS: removes an item to the Catalog
     public void removeItem(Item item) {
         itemCatalog.remove(item);
+        EventLog.getInstance().logEvent(new Event("An Item has been removed from the Catalog!"));
     }
 
     // REQUIRES: given String category 
@@ -53,13 +61,17 @@ public class Catalog implements Writable {
     // MODIFIES: nothing
     // EFFECTS: returns the given item
     public Item getItem(String itemName) {
+
+        EventLog.getInstance().logEvent(new Event("An Item has been specific searched for!"));
         for (Item i : itemCatalog) {
             if (itemName.equals(i.getName())) {
                 return i;
 
             }
         }
+       
         return null;
+
     }
  
     // EFFECTS: returns the catalog size 

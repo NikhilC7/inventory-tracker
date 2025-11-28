@@ -61,6 +61,7 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
             findSpecificItem();
         } else if (e.getSource() == removeAllButton) {
             defaultTableModel.setRowCount(0);
+            catalog.emptyCataog();
         } else if (e.getSource() == displayInCategory) {
             displayAllInCategory();
         } else {
@@ -248,14 +249,12 @@ public class InventoryPannel extends JPanel implements ActionListener, TableCell
     public void displayAllInCategory() {
         String inputCat = JOptionPane.showInputDialog("For what Category do you want to see all the items of?");
         ArrayList<String> tempList = new ArrayList<>();
-    
-        for (int i = 0; defaultTableModel.getRowCount() > i; i++) {
-            String data = (String)defaultTableModel.getValueAt(i, 1);
-            if (data.equals(inputCat)) {
-                Object inputName = defaultTableModel.getValueAt(i, 0);
-                Item e = catalog.getItem((String)inputName);
-                String tempName = e.getName();
-                tempList.add(tempName);                           
+        ArrayList<Item> allItems = new ArrayList<>();
+        allItems = catalog.viewALl();
+
+        for (Item i : allItems) {
+            if (i.getCateogry().equals(inputCat)) {
+                tempList.add(i.getName());
             }
         }
         
