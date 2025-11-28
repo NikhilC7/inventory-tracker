@@ -46,3 +46,37 @@ At UBC I am pursuing a double major is CS and Business *BUCS*. So, I am eager to
 - As a user, I want to be able to load and save the state of the application with the 'save' button.
 - As a user I want to be able to re-load the previously saved state of the application with the 'load' button.
 - A user can view the visual componenet of the application by adding an item to the catalog, once this actions in done an image will appear.
+
+## Phase 4: Task 2
+- Thu Nov 27 17:14:13 PST 2025
+- An Item has been added to the Catalog!
+
+- Thu Nov 27 17:14:17 PST 2025
+- An Item has been added to the Catalog!
+
+- Thu Nov 27 17:14:19 PST 2025
+- An Item has been specific searched for!
+
+- Thu Nov 27 17:14:19 PST 2025
+- An Item has been removed from the Catalog!
+
+- Thu Nov 27 17:14:24 PST 2025
+- An Item has been added to the Catalog!
+
+- Thu Nov 27 17:14:28 PST 2025
+- An Item has been specific searched for!
+
+- Thu Nov 27 17:14:28 PST 2025
+- An Item's Stock has been decreased!
+
+- Thu Nov 27 17:14:33 PST 2025
+- An Item has been specific searched for!
+
+- Thu Nov 27 17:14:33 PST 2025
+- An Item's Stock has been increased!
+
+- Thu Nov 27 17:14:37 PST 2025
+- An Item has been specific searched for!
+
+- Thu Nov 27 17:14:44 PST 2025
+- Catalag has been cleared!
