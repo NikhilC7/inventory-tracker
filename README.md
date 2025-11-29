@@ -80,3 +80,7 @@ At UBC I am pursuing a double major is CS and Business *BUCS*. So, I am eager to
 
 - Thu Nov 27 17:14:44 PST 2025
 - Catalag has been cleared!
+
+## Phase 4: Task 3
+
+- In my UML diagram I noticed a lot of overlapping arrows from the Inventory Class, InventoryScreen Class, and the Inventory Panel Class. This does make sense in theory because they all need the Catalog to work. In the final version of my application I would delete the Inventory Class to make the project smaller, as all the functionality is in the GUI now. Additionally, in the GUI classes there is a lot of overlapping functionality. In both classes there are Button creations and event actions. To improve readability I would create a new interface called 'ItemFunctionality.' This would allow me to add methods like "makeItem" and "removeItem" in the interface and then implement them in the classes themselves. This interface could be used in Item, InventoryPannel, and InventoryScreen class. This would greatly improve readability provide a better structure for the code, and avoid constant duplication.
